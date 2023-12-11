@@ -1118,8 +1118,6 @@ class Labyrinth(arcade.Window):
         link.center_y=25
         self.link_liste.append(link)
 
-
-
     def on_draw(self):
         self.clear()
 
