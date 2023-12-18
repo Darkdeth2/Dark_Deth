@@ -1171,24 +1171,31 @@ class Labyrinth(arcade.Window):
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
 
+        i=0
+        while i <= 9:
+            if i== 1:
+                arcade.draw_text(i//60-5,i,260,arcade.color.ELECTRIC_ULTRAMARINE,20,anchor_x="center")
+            print(i)
+            i=i+1
+                  
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
-            self.link.change_y = 1
+            self.link.change_y = 2
         if symbol == arcade.key.RIGHT:
-            self.link.change_x = 1
+            self.link.change_x = 2
         if symbol == arcade.key.DOWN:
-            self.link.change_y = -1
+            self.link.change_y = -2
         if symbol == arcade.key.LEFT:
-            self.link.change_x = -1
+            self.link.change_x = -2
 
         if symbol == arcade.key.W:
-            self.link.change_y = 1
+            self.link.change_y = 2
         if symbol == arcade.key.D:
-            self.link.change_x = 1
+            self.link.change_x = 2
         if symbol == arcade.key.S:
-            self.link.change_y = -1
+            self.link.change_y = -2
         if symbol == arcade.key.A:
-            self.link.change_x = -1
+            self.link.change_x = -2
 
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP:
@@ -1221,6 +1228,13 @@ class Labyrinth(arcade.Window):
         self.diamant_liste.draw()
         self.link_liste.draw()
         self.ausgang_liste.draw()
+        arcade.draw_text(0//975,25,arcade.color.ELECTRIC_ULTRAMARINE)
+        #i=0
+        #while i <= 9:
+           # if i== 1:
+            #    arcade.draw_text(i//975,25,arcade.color.ELECTRIC_ULTRAMARINE)
+            #print(i)
+            #i=i+1
 
 
 Labyrinth()
