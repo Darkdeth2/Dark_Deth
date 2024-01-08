@@ -1170,13 +1170,8 @@ class Labyrinth(arcade.Window):
         self.ausgang_liste.append(self.ausgang)
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
-
-        i=0
-        while i <= 9:
-            if i== 1:
-                arcade.draw_text(i//60-5,i,260,arcade.color.ELECTRIC_ULTRAMARINE,20,anchor_x="center")
-            print(i)
-            i=i+1
+        
+        
                   
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
@@ -1220,6 +1215,9 @@ class Labyrinth(arcade.Window):
        self.link_liste.update()
        self.physiks_engine.update()
        self.ausgang_liste.update()
+       diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
+       for self.diamant in diamant_liste:
+           self.diamant.kill()
 
     def on_draw(self):
         self.clear()
@@ -1228,14 +1226,6 @@ class Labyrinth(arcade.Window):
         self.diamant_liste.draw()
         self.link_liste.draw()
         self.ausgang_liste.draw()
-        arcade.draw_text(0//975,25,arcade.color.ELECTRIC_ULTRAMARINE)
-        #i=0
-        #while i <= 9:
-           # if i== 1:
-            #    arcade.draw_text(i//975,25,arcade.color.ELECTRIC_ULTRAMARINE)
-            #print(i)
-            #i=i+1
-
 
 Labyrinth()
 arcade.run()
