@@ -271,7 +271,7 @@ class Labyrinth(arcade.Window):
 
         block=arcade.Sprite("Block.png")
         block.center_x=975
-        block.center_y=775
+        block.center_y=875
         self.block_liste.append(block)
 
         block=arcade.Sprite("Block.png")
@@ -1166,12 +1166,14 @@ class Labyrinth(arcade.Window):
 
         self.ausgang=arcade.Sprite("block.png")
         self.ausgang.center_x=975
-        self.ausgang.center_y=875
+        self.ausgang.center_y=775
         self.ausgang_liste.append(self.ausgang)
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
         
+        self.punkte=0
         
+
                   
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
@@ -1218,7 +1220,13 @@ class Labyrinth(arcade.Window):
        diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
        for self.diamant in diamant_liste:
            self.diamant.kill()
+           self.punkte= self.punkte + 1
 
+       if self.punkte==9:
+            self.ausgang.kill()
+            
+       
+    
     def on_draw(self):
         self.clear()
 
@@ -1226,6 +1234,9 @@ class Labyrinth(arcade.Window):
         self.diamant_liste.draw()
         self.link_liste.draw()
         self.ausgang_liste.draw()
+        arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
+        if self.link.center_x==1025:
+           arcade.draw_text("You Win",500,500,arcade.color.ELECTRIC_ULTRAMARINE,1000,anchor_x=500,anchor_y=500)
 
 Labyrinth()
 arcade.run()
