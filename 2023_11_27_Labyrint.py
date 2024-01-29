@@ -8,6 +8,7 @@ class Labyrinth(arcade.Window):
         self.diamant_liste=arcade.SpriteList()
         self.link_liste=arcade.SpriteList()
         self.ausgang_liste=arcade.SpriteList()
+        self.trank_liste=arcade.SpriteList()
 
         block=arcade.Sprite("Block.png")
         block.center_x=25
@@ -1169,9 +1170,15 @@ class Labyrinth(arcade.Window):
         self.ausgang.center_y=775
         self.ausgang_liste.append(self.ausgang)
 
+        self.trank=arcade.Sprite("Trank.png")
+        self.trank.center_x=625
+        self.trank.center_y=625
+        self.ausgang_liste.append(self.trank)
+
         self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
         
         self.punkte=0
+        self.time=0.0
         
 
                   
@@ -1214,29 +1221,35 @@ class Labyrinth(arcade.Window):
             self.link.change_x = 0
 
     def on_update(self, delta_time):
-       self.link_liste.update()
-       self.physiks_engine.update()
-       self.ausgang_liste.update()
-       diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
-       for self.diamant in diamant_liste:
+       if self.link.center_x<=1001:
+        self.link_liste.update()
+        self.physiks_engine.update()
+        self.ausgang_liste.update()
+        self.trank_liste.update()
+        diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
+        self.trank=arcade.check_for_collision_with_list(self.link,self.trank_liste)
+        self.time=self.time + delta_time
+        for self.diamant in diamant_liste:
            self.diamant.kill()
            self.punkte= self.punkte + 1
-
-       if self.punkte==9:
+        if self.punkte==9:
             self.ausgang.kill()
-            
-       
-    
+        for self.trank in self.trank_liste:
+            self.trank.kill()
+
+
     def on_draw(self):
         self.clear()
 
         self.block_liste.draw()
         self.diamant_liste.draw()
+        self.trank_liste.draw()
         self.link_liste.draw()
         self.ausgang_liste.draw()
         arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
-        if self.link.center_x==1025:
-           arcade.draw_text("You Win",500,500,arcade.color.ELECTRIC_ULTRAMARINE,1000,anchor_x=500,anchor_y=500)
+        arcade.draw_text(self.time,145,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+        if self.link.center_x>=1001:
+           arcade.draw_text("You Win",500,500,arcade.color.ELECTRIC_CYAN,100,anchor_x="center",anchor_y="center")
 
 Labyrinth()
 arcade.run()
