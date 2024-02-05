@@ -6,9 +6,10 @@ class Labyrinth(arcade.Window):
         
         self.block_liste=arcade.SpriteList()
         self.diamant_liste=arcade.SpriteList()
-        self.link_liste=arcade.SpriteList()
+        self.Killua_liste=arcade.SpriteList()
         self.ausgang_liste=arcade.SpriteList()
         self.trank_liste=arcade.SpriteList()
+        self.sieg_liste=arcade.SpriteList()
 
         block=arcade.Sprite("Block.png")
         block.center_x=25
@@ -1115,10 +1116,10 @@ class Labyrinth(arcade.Window):
         block.center_y=925
         self.block_liste.append(block)
 
-        self.link=arcade.Sprite("link.png")
-        self.link.center_x=75
-        self.link.center_y=25
-        self.link_liste.append(self.link)
+        self.Killua=arcade.Sprite("Killua.png")
+        self.Killua.center_x=75
+        self.Killua.center_y=25
+        self.Killua_liste.append(self.Killua)
 
         self.diamant=arcade.Sprite("diamant.png")
         self.diamant.center_x=825
@@ -1170,72 +1171,80 @@ class Labyrinth(arcade.Window):
         self.ausgang.center_y=775
         self.ausgang_liste.append(self.ausgang)
 
-        self.trank=arcade.Sprite("Trank.png")
-        self.trank.center_x=625
-        self.trank.center_y=625
-        self.ausgang_liste.append(self.trank)
+        trank=arcade.Sprite("Trank.png")
+        trank.center_x=75
+        trank.center_y=225
+        self.trank_liste.append(trank)
 
-        self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
+        self.sieg=arcade.Sprite("Sieg.png")
+        self.sieg.center_x=500
+        self.sieg.center_y=475
+        self.sieg_liste.append(self.sieg)
+
+        self.physiks_engine = arcade.PhysicsEngineSimple(self.Killua,self.block_liste)
         
         self.punkte=0
         self.time=0.0
-        
-
+        self.geschwindigkeitp=2
+        self.geschwindigkeitm=-2
                   
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
-            self.link.change_y = 2
+            self.Killua.change_y = self.geschwindigkeitp
         if symbol == arcade.key.RIGHT:
-            self.link.change_x = 2
+            self.Killua.change_x = self.geschwindigkeitp
         if symbol == arcade.key.DOWN:
-            self.link.change_y = -2
+            self.Killua.change_y = self.geschwindigkeitm
         if symbol == arcade.key.LEFT:
-            self.link.change_x = -2
+            self.Killua.change_x = self.geschwindigkeitm
 
         if symbol == arcade.key.W:
-            self.link.change_y = 2
+            self.Killua.change_y = self.geschwindigkeitp
         if symbol == arcade.key.D:
-            self.link.change_x = 2
+            self.Killua.change_x = self.geschwindigkeitp
         if symbol == arcade.key.S:
-            self.link.change_y = -2
+            self.Killua.change_y = self.geschwindigkeitm
         if symbol == arcade.key.A:
-            self.link.change_x = -2
+            self.Killua.change_x = self.geschwindigkeitm
 
     def on_key_release(self, symbol, modifiers):
         if symbol == arcade.key.UP:
-            self.link.change_y = 0
+            self.Killua.change_y = 0
         if symbol == arcade.key.RIGHT:
-            self.link.change_x = 0
+            self.Killua.change_x = 0
         if symbol == arcade.key.DOWN:
-            self.link.change_y = 0
+            self.Killua.change_y = 0
         if symbol == arcade.key.LEFT:
-            self.link.change_x = 0
+            self.Killua.change_x = 0
 
         if symbol == arcade.key.W:
-            self.link.change_y = 0
+            self.Killua.change_y = 0
         if symbol == arcade.key.D:
-            self.link.change_x = 0
+            self.Killua.change_x = 0
         if symbol == arcade.key.S:
-            self.link.change_y = 0
+            self.Killua.change_y = 0
         if symbol == arcade.key.A:
-            self.link.change_x = 0
+            self.Killua.change_x = 0
 
     def on_update(self, delta_time):
-       if self.link.center_x<=1001:
-        self.link_liste.update()
+       if self.Killua.center_x<=1001:
+        self.Killua_liste.update()
         self.physiks_engine.update()
         self.ausgang_liste.update()
         self.trank_liste.update()
-        diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
-        self.trank=arcade.check_for_collision_with_list(self.link,self.trank_liste)
+        diamant_liste=arcade.check_for_collision_with_list(self.Killua,self.diamant_liste)
+        trank_hitliste=arcade.check_for_collision_with_list(self.Killua,self.trank_liste)
         self.time=self.time + delta_time
         for self.diamant in diamant_liste:
            self.diamant.kill()
            self.punkte= self.punkte + 1
         if self.punkte==9:
             self.ausgang.kill()
-        for self.trank in self.trank_liste:
-            self.trank.kill()
+        for trank in trank_hitliste:
+            trank.kill()
+            self.geschwindigkeitp= self.geschwindigkeitp + 2
+            self.geschwindigkeitm= self.geschwindigkeitm - 2
+        
 
 
     def on_draw(self):
@@ -1244,12 +1253,12 @@ class Labyrinth(arcade.Window):
         self.block_liste.draw()
         self.diamant_liste.draw()
         self.trank_liste.draw()
-        self.link_liste.draw()
+        self.Killua_liste.draw()
         self.ausgang_liste.draw()
         arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
         arcade.draw_text(self.time,145,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.link.center_x>=1001:
-           arcade.draw_text("You Win",500,500,arcade.color.ELECTRIC_CYAN,100,anchor_x="center",anchor_y="center")
+        if self.Killua.center_x>=1001:
+            self.sieg_liste.draw()
 
 Labyrinth()
 arcade.run()
