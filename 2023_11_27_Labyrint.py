@@ -2,1263 +2,1275 @@ import arcade
 
 class Labyrinth(arcade.Window):
     def __init__(self):
+        
         super().__init__(1000,1000,"Labyrinth")
-        
-        self.block_liste=arcade.SpriteList()
-        self.diamant_liste=arcade.SpriteList()
-        self.Killua_liste=arcade.SpriteList()
-        self.ausgang_liste=arcade.SpriteList()
-        self.trank_liste=arcade.SpriteList()
-        self.sieg_liste=arcade.SpriteList()
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=125
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=925
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=25
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=25
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=125
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=925
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=975
-        block.center_y=975
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=75
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=125
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=125
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=125
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=175
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=225
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=275
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=325
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=375
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=425
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=475
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=525
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=575
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=275
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=625
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=675
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=75
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=175
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=725
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=575
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=775
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=775
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=475
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=825
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=125
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=225
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=325
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=375
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=525
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=675
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=725
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=825
-        block.center_y=875
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=425
-        block.center_y=925
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=625
-        block.center_y=925
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=875
-        block.center_y=925
-        self.block_liste.append(block)
-
-        block=arcade.Sprite("Block.png")
-        block.center_x=925
-        block.center_y=925
-        self.block_liste.append(block)
-
-        self.Killua=arcade.Sprite("Killua.png")
-        self.Killua.center_x=75
-        self.Killua.center_y=25
-        self.Killua_liste.append(self.Killua)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=825
-        self.diamant.center_y=925
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=75
-        self.diamant.center_y=775
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=725
-        self.diamant.center_y=275
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=475
-        self.diamant.center_y=875
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=425
-        self.diamant.center_y=675
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=925
-        self.diamant.center_y=575
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=75
-        self.diamant.center_y=475
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=225
-        self.diamant.center_y=425
-        self.diamant_liste.append(self.diamant)
-
-        self.diamant=arcade.Sprite("diamant.png")
-        self.diamant.center_x=925
-        self.diamant.center_y=75
-        self.diamant_liste.append(self.diamant)
-
-        self.ausgang=arcade.Sprite("block.png")
-        self.ausgang.center_x=975
-        self.ausgang.center_y=775
-        self.ausgang_liste.append(self.ausgang)
-
-        trank=arcade.Sprite("Trank.png")
-        trank.center_x=75
-        trank.center_y=225
-        self.trank_liste.append(trank)
-
-        self.sieg=arcade.Sprite("Sieg.png")
-        self.sieg.center_x=500
-        self.sieg.center_y=475
-        self.sieg_liste.append(self.sieg)
-
-        self.physiks_engine = arcade.PhysicsEngineSimple(self.Killua,self.block_liste)
-        
-        self.punkte=0
-        self.time=0.0
-        self.geschwindigkeitp=1.5
-        self.geschwindigkeitm=-1.5
-                  
-    def on_key_press(self, symbol, modifiers):
-        if symbol == arcade.key.UP:
-            self.Killua.change_y = self.geschwindigkeitp
-        if symbol == arcade.key.RIGHT:
-            self.Killua.change_x = self.geschwindigkeitp
-        if symbol == arcade.key.DOWN:
-            self.Killua.change_y = self.geschwindigkeitm
-        if symbol == arcade.key.LEFT:
-            self.Killua.change_x = self.geschwindigkeitm
-
-        if symbol == arcade.key.W:
-            self.Killua.change_y = self.geschwindigkeitp
-        if symbol == arcade.key.D:
-            self.Killua.change_x = self.geschwindigkeitp
-        if symbol == arcade.key.S:
-            self.Killua.change_y = self.geschwindigkeitm
-        if symbol == arcade.key.A:
-            self.Killua.change_x = self.geschwindigkeitm
-
-    def on_key_release(self, symbol, modifiers):
-        if symbol == arcade.key.UP:
-            self.Killua.change_y = 0
-        if symbol == arcade.key.RIGHT:
-            self.Killua.change_x = 0
-        if symbol == arcade.key.DOWN:
-            self.Killua.change_y = 0
-        if symbol == arcade.key.LEFT:
-            self.Killua.change_x = 0
-  
-        if symbol == arcade.key.W:
-            self.Killua.change_y = 0
-        if symbol == arcade.key.D:
-            self.Killua.change_x = 0
-        if symbol == arcade.key.S:
-            self.Killua.change_y = 0
-        if symbol == arcade.key.A:
-            self.Killua.change_x = 0
+        if self.phase==0:
+            pass
+        else:
+            self.block_liste=arcade.SpriteList()
+            self.diamant_liste=arcade.SpriteList()
+            self.Killua_liste=arcade.SpriteList()
+            self.ausgang_liste=arcade.SpriteList()
+            self.trank_liste=arcade.SpriteList()
+            self.sieg_liste=arcade.SpriteList()
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=125
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=925
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=25
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=25
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=125
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=925
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=975
+            block.center_y=975
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=75
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=125
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=125
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=125
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=175
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=225
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=275
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=325
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=375
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=425
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=475
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=525
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=575
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=275
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=625
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=675
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=75
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=175
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=725
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=575
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=775
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=775
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=475
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=825
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=125
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=225
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=325
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=375
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=525
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=675
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=725
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=825
+            block.center_y=875
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=425
+            block.center_y=925
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=625
+            block.center_y=925
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=875
+            block.center_y=925
+            self.block_liste.append(block)
+
+            block=arcade.Sprite("Block.png")
+            block.center_x=925
+            block.center_y=925
+            self.block_liste.append(block)
+
+            self.Killua=arcade.Sprite("Killua.png")
+            self.Killua.center_x=75
+            self.Killua.center_y=25
+            self.Killua_liste.append(self.Killua)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=825
+            self.diamant.center_y=925
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=75
+            self.diamant.center_y=775
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=725
+            self.diamant.center_y=275
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=475
+            self.diamant.center_y=875
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=425
+            self.diamant.center_y=675
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=925
+            self.diamant.center_y=575
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=75
+            self.diamant.center_y=475
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=225
+            self.diamant.center_y=425
+            self.diamant_liste.append(self.diamant)
+
+            self.diamant=arcade.Sprite("diamant.png")
+            self.diamant.center_x=925
+            self.diamant.center_y=75
+            self.diamant_liste.append(self.diamant)
+
+            self.ausgang=arcade.Sprite("block.png")
+            self.ausgang.center_x=975
+            self.ausgang.center_y=775
+            self.ausgang_liste.append(self.ausgang)
+
+            trank=arcade.Sprite("Trank.png")
+            trank.center_x=75
+            trank.center_y=225
+            self.trank_liste.append(trank)
+
+            self.sieg=arcade.Sprite("Sieg.png")
+            self.sieg.center_x=500
+            self.sieg.center_y=475
+            self.sieg_liste.append(self.sieg)
+
+            self.physiks_engine = arcade.PhysicsEngineSimple(self.Killua,self.block_liste)
+            
+            self.punkte=0
+            self.time=0.0
+            self.geschwindigkeitp=2
+            self.geschwindigkeitm=-2
+
+            self.phase = 0
+
+        def on_key_press(self, symbol, modifiers):
+            if symbol == arcade.key.UP:
+                self.Killua.change_y = self.geschwindigkeitp
+            if symbol == arcade.key.RIGHT:
+                self.Killua.change_x = self.geschwindigkeitp
+            if symbol == arcade.key.DOWN:
+                self.Killua.change_y = self.geschwindigkeitm
+            if symbol == arcade.key.LEFT:
+                self.Killua.change_x = self.geschwindigkeitm
+
+            if symbol == arcade.key.W:
+                self.Killua.change_y = self.geschwindigkeitp
+            if symbol == arcade.key.D:
+                self.Killua.change_x = self.geschwindigkeitp
+            if symbol == arcade.key.S:
+                self.Killua.change_y = self.geschwindigkeitm
+            if symbol == arcade.key.A:
+                self.Killua.change_x = self.geschwindigkeitm
+            
+        def on_key_release(self, symbol, modifiers):
+            if symbol == arcade.key.UP:
+                self.Killua.change_y = 0
+            if symbol == arcade.key.RIGHT:
+                self.Killua.change_x = 0
+            if symbol == arcade.key.DOWN:
+                self.Killua.change_y = 0
+            if symbol == arcade.key.LEFT:
+                self.Killua.change_x = 0
+    
+            if symbol == arcade.key.W:
+                self.Killua.change_y = 0
+            if symbol == arcade.key.D:
+                self.Killua.change_x = 0
+            if symbol == arcade.key.S:
+                self.Killua.change_y = 0
+            if symbol == arcade.key.A:
+                self.Killua.change_x = 0
 
     def on_update(self, delta_time):
-       if self.Killua.center_x<=1001:
-        self.Killua_liste.update()
-        self.physiks_engine.update()
-        self.ausgang_liste.update()
-        self.trank_liste.update()
-        diamant_liste=arcade.check_for_collision_with_list(self.Killua,self.diamant_liste)
-        trank_hitliste=arcade.check_for_collision_with_list(self.Killua,self.trank_liste)
-        self.time=self.time + delta_time
-        for self.diamant in diamant_liste:
-           self.diamant.kill()
-           self.punkte= self.punkte + 1
-        if self.punkte==9:
-            self.ausgang.kill()
-        for trank in trank_hitliste:
-            trank.kill()
-            self.geschwindigkeitp= self.geschwindigkeitp*2
-            self.geschwindigkeitm= self.geschwindigkeitm*2
+        if self.phase==0:
+           pass
+        else:
+            if self.Killua.center_x<=1001:
+                self.Killua_liste.update()
+                self.physiks_engine.update()
+                self.ausgang_liste.update()
+                self.trank_liste.update()
+                diamant_liste=arcade.check_for_collision_with_list(self.Killua,self.diamant_liste)
+                trank_hitliste=arcade.check_for_collision_with_list(self.Killua,self.trank_liste)
+                self.time=self.time + delta_time
+                for self.diamant in diamant_liste:
+                    self.diamant.kill()
+                    self.punkte=+1
+                    if self.punkte==9:
+                        self.ausgang.kill()
+                    for trank in trank_hitliste:
+                        trank.kill()
+                        self.geschwindigkeitp= self.geschwindigkeitp*2
+                        self.geschwindigkeitm= self.geschwindigkeitm*2
+
         
 
 
     def on_draw(self):
         self.clear()
 
-        self.block_liste.draw()
-        self.diamant_liste.draw()
-        self.trank_liste.draw()
-        self.Killua_liste.draw()
-        self.ausgang_liste.draw()
-        arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
-        arcade.draw_text(self.time,145,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.Killua.center_x>=1001:
-            self.sieg_liste.draw()
+        if self.phase==0:
+            arcade.draw("Unbenannt.png")
+        else:
+            self.block_liste.draw()
+            self.diamant_liste.draw()
+            self.trank_liste.draw()
+            self.Killua_liste.draw()
+            self.ausgang_liste.draw()
+            arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text(self.time,145,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            if self.Killua.center_x>=1001:
+                self.sieg_liste.draw()
 
 Labyrinth()
 arcade.run()
