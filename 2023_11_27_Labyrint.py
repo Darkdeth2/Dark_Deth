@@ -1185,8 +1185,8 @@ class Labyrinth(arcade.Window):
         
         self.punkte=0
         self.time=0.0
-        self.geschwindigkeitp=2
-        self.geschwindigkeitm=-2
+        self.geschwindigkeitp=1.5
+        self.geschwindigkeitm=-1.5
                   
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
@@ -1216,7 +1216,7 @@ class Labyrinth(arcade.Window):
             self.Killua.change_y = 0
         if symbol == arcade.key.LEFT:
             self.Killua.change_x = 0
-
+  
         if symbol == arcade.key.W:
             self.Killua.change_y = 0
         if symbol == arcade.key.D:
@@ -1242,8 +1242,8 @@ class Labyrinth(arcade.Window):
             self.ausgang.kill()
         for trank in trank_hitliste:
             trank.kill()
-            self.geschwindigkeitp= self.geschwindigkeitp + 2
-            self.geschwindigkeitm= self.geschwindigkeitm - 2
+            self.geschwindigkeitp= self.geschwindigkeitp*2
+            self.geschwindigkeitm= self.geschwindigkeitm*2
         
 
 
