@@ -1242,7 +1242,7 @@ class Labyrinth(arcade.Window):
                 self.trank_liste.update()
                 diamant_liste=arcade.check_for_collision_with_list(self.Killua,self.diamant_liste)
                 trank_hitliste=arcade.check_for_collision_with_list(self.Killua,self.trank_liste)
-                self.time=self.time + delta_time
+                self.time=+ delta_time
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
                     self.punkte=+1
@@ -1259,8 +1259,8 @@ class Labyrinth(arcade.Window):
     def on_draw(self):
         self.clear()
 
-        if self.phase==0:
-            arcade.draw("Unbenannt.png")
+        if self.phase==1:
+            pass
         else:
             self.block_liste.draw()
             self.diamant_liste.draw()
