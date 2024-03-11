@@ -3,13 +3,17 @@ import arcade
 class Labyrinth(arcade.Window):
     def __init__(self):
         
+    
         super().__init__(1000,1000,"Labyrinth")
-        self.phase=10
-        
-        if self.phase==0:
+        self.phase=0
+
+        self.set_up0()
+
+    def set_up0(self):
+                
             self.start_liste=arcade.SpriteList()
             self.figuren_liste=arcade.SpriteList()
-            self.blöcke_liste=arcade.SpriteList()
+            self.mauern_liste=arcade.SpriteList()
             self.anleitung_liste=arcade.SpriteList()
         
             start=arcade.Sprite("Unbenannt1.png")
@@ -22,18 +26,18 @@ class Labyrinth(arcade.Window):
             figuren.center_y=300
             self.figuren_liste.append(figuren)
 
-            blöcke=arcade.Sprite("Unbenannt3.png")
-            blöcke.center_x=300
-            blöcke.center_y=300
-            self.blöcke_liste.append(blöcke)
+            mauern=arcade.Sprite("Unbenannt3.png")
+            mauern.center_x=300
+            mauern.center_y=300
+            self.mauern_liste.append(mauern)
 
             anleitung=arcade.Sprite("Unbenannt4.png")
             anleitung.center_x=500
             anleitung.center_y=500
             self.anleitung_liste.append(anleitung)
 
-
-        if self.phase==10:
+    def set_up10(self):
+        
             self.block_liste=arcade.SpriteList()
             self.diamant_liste=arcade.SpriteList()
             self.Killua_liste=arcade.SpriteList()
@@ -65,7 +69,7 @@ class Labyrinth(arcade.Window):
             block.center_x=25
             block.center_y=225
             self.block_liste.append(block)
-
+            
             block=arcade.Sprite("Block5.png")
             block.center_x=25
             block.center_y=275
@@ -95,7 +99,7 @@ class Labyrinth(arcade.Window):
             block.center_x=25
             block.center_y=525
             self.block_liste.append(block)
-
+            
             block=arcade.Sprite("Block5.png")
             block.center_x=25
             block.center_y=575
@@ -1351,7 +1355,7 @@ class Labyrinth(arcade.Window):
         if self.phase==0:
             self.start_liste.draw()
             self.figuren_liste.draw()
-            self.blöcke_liste.draw()
+            self.mauern_liste.draw()
             self.anleitung_liste.draw()
         if self.phase==10:
             self.block_liste.draw()
@@ -1364,9 +1368,15 @@ class Labyrinth(arcade.Window):
             if self.Killua.center_x>=1001:
                 self.sieg_liste.draw()
 
-    #def on_mouse_press(self, x, y, button, modifiers):
-     #   if x in range(400,700):
-            
+    def on_mouse_press(self, x, y, button, modifiers):
+        if self.set_up0 or self.phase==0:
+            if x in range(400,600) and y in range(770,825):
+                self.set_up10()
+                self.phase=10
+
+        if self.set_up10 or self.phase==10:
+            pass
+           
 
 Labyrinth()
 arcade.run()
