@@ -44,6 +44,46 @@ class Labyrinth(arcade.Window):
         anleitungseite.center_y=475
         self.anleitung_liste.append(anleitungseite)
 
+    def set_up2(self):
+        self.block_1=arcade.SpriteList()
+
+        block1=arcade.Sprite("Block1.png")
+        block1.center_x=500
+        block1.center_y=600
+        self.block_1.append(block1)
+
+    def set_up3(self):
+        self.block_2=arcade.SpriteList()
+
+        block2=arcade.Sprite("Block2.png")
+        block2.center_x=500
+        block2.center_y=600
+        self.block_2.append(block2)
+
+    def set_up4(self):
+        self.block_3=arcade.SpriteList()
+
+        block3=arcade.Sprite("Block3.png")
+        block3.center_x=500
+        block3.center_y=600
+        self.block_3.append(block3)
+
+    def set_up5(self):
+        self.block_4=arcade.SpriteList()
+
+        block4=arcade.Sprite("Block4.png")
+        block4.center_x=500
+        block4.center_y=600
+        self.block_4.append(block4)
+
+    def set_up6(self):
+        self.block_5=arcade.SpriteList()
+
+        block5=arcade.Sprite("Block5.png")
+        block5.center_x=500
+        block5.center_y=600
+        self.block_5.append(block5)
+
     def set_up10(self):
     
         self.block_liste=arcade.SpriteList()
@@ -1365,13 +1405,37 @@ class Labyrinth(arcade.Window):
             self.anleitung_liste.draw()
         if self.phase==1:
             self.anleitung_liste.draw()
+        if self.phase==2:
+            self.block_1.draw()
+            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+        if self.phase==3:
+            self.block_2.draw()
+            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+        if self.phase==4:
+            self.block_3.draw()
+            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+        if self.phase==5:
+            self.block_4.draw()
+            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+        if self.phase==6:
+            self.block_5.draw()
+            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
         if self.phase==10:
             self.block_liste.draw()
             self.diamant_liste.draw()
             self.trank_liste.draw()
             self.Killua_liste.draw()
             self.ausgang_liste.draw()
-            arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text(9-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             if self.Killua.center_x>=1001:
                 self.sieg_liste.draw()
@@ -1381,10 +1445,17 @@ class Labyrinth(arcade.Window):
             if x in range(400,600) and y in range(770,825):
                 self.set_up10()
                 self.phase=10
-            if x in range(450,650) and y in range(450,650):
+            if x in range(340,630) and y in range(475,530):
                 self.set_up1()
                 self.phase=1
-    
+            if x in range(200,400) and y in range(280,335):
+                self.set_up2()
+                self.phase=2
+
+        if self.set_up1 or self.phase==1:
+            if x in range(800,940) and y in range(0,100):
+                self.set_up0()
+                self.phase=0
 
         if self.set_up10 or self.phase==10:
             pass
