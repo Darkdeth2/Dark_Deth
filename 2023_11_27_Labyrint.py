@@ -1,6 +1,7 @@
 import arcade
 
 class Labyrinth(arcade.Window):
+
     def __init__(self):
         super().__init__(1000,1000,"Labyrinth")
         
@@ -8,7 +9,7 @@ class Labyrinth(arcade.Window):
         self.diamant_liste=arcade.SpriteList()
         self.link_liste=arcade.SpriteList()
         self.ausgang_liste=arcade.SpriteList()
-
+        
         block=arcade.Sprite("Block.png")
         block.center_x=25
         block.center_y=25
@@ -271,7 +272,7 @@ class Labyrinth(arcade.Window):
 
         block=arcade.Sprite("Block.png")
         block.center_x=975
-        block.center_y=775
+        block.center_y=875
         self.block_liste.append(block)
 
         block=arcade.Sprite("Block.png")
@@ -1114,7 +1115,7 @@ class Labyrinth(arcade.Window):
         block.center_y=925
         self.block_liste.append(block)
 
-        self.link=arcade.Sprite("link.png")
+        self.link=arcade.Sprite("Link.png")
         self.link.center_x=75
         self.link.center_y=25
         self.link_liste.append(self.link)
@@ -1164,15 +1165,15 @@ class Labyrinth(arcade.Window):
         self.diamant.center_y=75
         self.diamant_liste.append(self.diamant)
 
-        self.ausgang=arcade.Sprite("block.png")
+        self.ausgang=arcade.Sprite("Block.png")
         self.ausgang.center_x=975
-        self.ausgang.center_y=875
+        self.ausgang.center_y=775
         self.ausgang_liste.append(self.ausgang)
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.link,self.block_liste)
-        
-        
-                  
+
+        self.punkte=0
+       
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
             self.link.change_y = 2
@@ -1210,6 +1211,8 @@ class Labyrinth(arcade.Window):
             self.link.change_y = 0
         if symbol == arcade.key.A:
             self.link.change_x = 0
+       
+
 
     def on_update(self, delta_time):
        self.link_liste.update()
@@ -1218,6 +1221,12 @@ class Labyrinth(arcade.Window):
        diamant_liste =arcade.check_for_collision_with_list(self.link,self.diamant_liste)
        for self.diamant in diamant_liste:
            self.diamant.kill()
+           self.punkte= self.punkte + 1
+
+       if self.punkte==9:
+            self.ausgang.kill()
+       
+       
 
     def on_draw(self):
         self.clear()
@@ -1226,6 +1235,7 @@ class Labyrinth(arcade.Window):
         self.diamant_liste.draw()
         self.link_liste.draw()
         self.ausgang_liste.draw()
+        arcade.draw_text(9-self.punkte,975,35,arcade.color.BLACK,20,anchor_x="center",anchor_y="center")
 
 Labyrinth()
 arcade.run()
