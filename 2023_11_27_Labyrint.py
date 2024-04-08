@@ -1273,6 +1273,9 @@ class Labyrinth(arcade.Window):
         self.geschwindigkeitp=2
         self.geschwindigkeitm=-2
 
+        self.hintergrundmusik = arcade.load_sound()
+        self.player=arcade.play_sound(self.hintergrundmusik)
+
 
 
     def on_key_press(self, symbol, modifiers):
