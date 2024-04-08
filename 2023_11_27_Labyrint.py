@@ -1249,7 +1249,7 @@ class Labyrinth(arcade.Window):
         self.diamant.center_y=75
         self.diamant_liste.append(self.diamant)
 
-        self.ausgang=arcade.Sprite("Block.png")
+        self.ausgang=arcade.Sprite("Block3.png")
         self.ausgang.center_x=975
         self.ausgang.center_y=775
         self.ausgang_liste.append(self.ausgang)
@@ -1265,18 +1265,18 @@ class Labyrinth(arcade.Window):
         self.sieg_liste.append(self.sieg)
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.Killua,self.block_liste)
-
-        laser_sound = arcade.load_sound("laser.wav")
         
         self.punkte=0
         self.time=0.0
         self.geschwindigkeitp=2
         self.geschwindigkeitm=-2
 
-        self.hintergrundmusik = arcade.load_sound()
-        self.player=arcade.play_sound(self.hintergrundmusik)
-
-
+        self.hintergrundmusik1 = arcade.load_sound("mystwrious.wav")
+        self.player=arcade.play_sound(self.hintergrundmusik1,looping=True)
+        self.hintergrundmusik2 = arcade.load_sound("mixkit-game-show-suspense-waiting-667.wav")
+        self.player=arcade.play_sound(self.hintergrundmusik2,looping=True)
+        self.hintergrundmusik3= arcade.load_sound("mixkit-arcade-retro-game-over-213.wav")
+        self.player=arcade.play_sound(self.hintergrundmusik3,looping=True)
 
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
@@ -1397,9 +1397,12 @@ class Labyrinth(arcade.Window):
                        self.ausgang.kill()
                 for trank in trank_hitliste:
                         trank.kill()
+                        self.hintergrundmusik4= arcade.load_sound("rocket.wav")
+                        self.player=arcade.play_sound(self.hintergrundmusik4)
                         self.geschwindigkeitp= self.geschwindigkeitp*2
                         self.geschwindigkeitm= self.geschwindigkeitm*2
-
+            else: 
+                arcade.stop_sound(self.player)
         
     def on_draw(self):
         self.clear()
