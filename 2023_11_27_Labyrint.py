@@ -11,7 +11,7 @@ class Labyrinth(arcade.Window):
         self.set_up0()
 
     def set_up0(self):
-                
+        
         self.start_liste=arcade.SpriteList()
         self.figuren_liste=arcade.SpriteList()
         self.mauern_liste=arcade.SpriteList()
@@ -1416,28 +1416,12 @@ class Labyrinth(arcade.Window):
             self.anleitung_liste.draw()
         if self.phase==2:
             self.block_1.draw()
-            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.phase==3:
-            self.block_2.draw()
-            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.phase==4:
-            self.block_3.draw()
-            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.phase==5:
-            self.block_4.draw()
-            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-        if self.phase==6:
-            self.block_5.draw()
-            arcade.draw_text("weiter",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text("zurück",100,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
         if self.phase==10:
             self.block_liste.draw()
             self.diamant_liste.draw()
@@ -1465,6 +1449,14 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
+
+        if self.set_up2 or self.phase==2:
+            if x in range (140,160) and y in range(30,40):
+                self.phase==2
+                self.set_up2()
+            if x in range (190,210) and y in range(30,40):
+                self.phase==3
+                self.set_up3()
 
         if self.set_up10 or self.phase==10:
             pass
