@@ -58,8 +58,11 @@ print (summe1)
 # Berechne mittels einer while-Schleife die Summe aller Zahlen in der in Aufgabe 3 erstellen Liste liste2 und speichere diese in einer Variable summe2.
 # Hinweis: liste2[x] greift in liste2 auf die Stelle x zu.
 
-
-
 summe2 = 0
+i = 0
+while i <=99:
+    summe2 += liste2[i]
+    i+=1
 
+print (summe2)
 # TODO
