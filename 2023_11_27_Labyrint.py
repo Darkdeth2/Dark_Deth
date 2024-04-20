@@ -1397,12 +1397,12 @@ class Labyrinth(arcade.Window):
                        self.ausgang.kill()
                 for trank in trank_hitliste:
                         trank.kill()
-                        self.hintergrundmusik4= arcade.load_sound("rocket.wav")
-                        self.player=arcade.play_sound(self.hintergrundmusik4)
+                        #self.hintergrundmusik4= arcade.load_sound("rocket.wav")
+                        #self.player=arcade.play_sound(self.hintergrundmusik4)
                         self.geschwindigkeitp= self.geschwindigkeitp*2
                         self.geschwindigkeitm= self.geschwindigkeitm*2
-            else: 
-                arcade.stop_sound(self.player)
+            #else: 
+                #arcade.stop_sound(self.player)
         
     def on_draw(self):
         self.clear()
