@@ -29,7 +29,7 @@ liste1.append(i)
 import random
 
 liste2 = []
-count = 0
+count = 1
 
 while count <= 100:
     liste2.append(random.randint(1, 100))
