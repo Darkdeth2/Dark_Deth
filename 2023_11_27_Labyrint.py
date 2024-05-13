@@ -7,7 +7,6 @@ class Labyrinth(arcade.Window):
     
         super().__init__(1000,1000,"Labyrinth")
         self.phase=0
-
         self.set_up0()
 
     def set_up0(self):
@@ -88,18 +87,26 @@ class Labyrinth(arcade.Window):
     def set_up7(self):
         self.figur_1=arcade.SpriteList()
 
-        figur1=arcade.Sprite("Killua.png",0.5)
+        figur1=arcade.Sprite("Killua.png",0.6)
         figur1.center_x=500
-        figur1.center_y=500
+        figur1.center_y=600
         self.figur_1.append(figur1)
 
     def set_up8(self):
-        self.figur_2=arcade.SpriteList()
+        self.figur_2=arcade.SpriteList() 
 
-        figur2=arcade.Sprite("link.png",0.5)
+        figur2=arcade.Sprite("link.png",0.3)
         figur2.center_x=500
-        figur2.center_y=500
+        figur2.center_y=600
         self.figur_2.append(figur2)
+
+    def set_up9(self):
+        self.figur_3=arcade.SpriteList() 
+
+        figur3=arcade.Sprite("Gelb.png",1.2)
+        figur3.center_x=500
+        figur3.center_y=600
+        self.figur_3.append(figur3)
 
     def set_up10(self):
     
@@ -1485,6 +1492,14 @@ class Labyrinth(arcade.Window):
             arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
             arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
             arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==9:
+            self.figur_3.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
         if self.phase==10:
             self.block_liste.draw()
             self.diamant_liste.draw()
@@ -1538,8 +1553,12 @@ class Labyrinth(arcade.Window):
                 self.set_up2()
                 self.phase=7
             if x in range (215,235) and y in range(20,45):
-                self.set_up3()
+                self.set_up8()
                 self.phase=8
+
+            if x in range (265,315) and y in range(20,45):
+                self.set_up9()
+                self.phase=9
 
 
         if self.set_up10 or self.phase==10:
