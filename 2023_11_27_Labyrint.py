@@ -1325,6 +1325,8 @@ class Labyrinth(arcade.Window):
 
             self.time=0.0
             self.punkte=0
+            self.geschwindigkeitp=2
+            self.geschwindigkeitm=-2
 
             self.diamant=arcade.Sprite("diamant.png")
             self.diamant.center_x=825
@@ -1556,7 +1558,7 @@ class Labyrinth(arcade.Window):
                 self.set_up8()
                 self.phase=8
 
-            if x in range (265,315) and y in range(20,45):
+            if x in range (265,285) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
 
