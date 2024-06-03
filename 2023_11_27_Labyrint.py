@@ -37,78 +37,6 @@ class Labyrinth(arcade.Window):
         self.anleitung_liste.append(anleitung)
 
     def set_up1(self):
-        self.anleitungseite_liste=arcade.SpriteList()
- 
-        anleitungseite=arcade.Sprite("Anleitung.png")
-        anleitungseite.center_x=500
-        anleitungseite.center_y=475
-        self.anleitung_liste.append(anleitungseite)
-
-    def set_up2(self):
-        self.block_1=arcade.SpriteList()
-
-        block1=arcade.Sprite("Block1.png",10)
-        block1.center_x=500
-        block1.center_y=600
-        self.block_1.append(block1)
-
-    def set_up3(self):
-        self.block_2=arcade.SpriteList()
-
-        block2=arcade.Sprite("Block2.png",10)
-        block2.center_x=500
-        block2.center_y=600
-        self.block_2.append(block2)
-
-    def set_up4(self):
-        self.block_3=arcade.SpriteList()
-
-        block3=arcade.Sprite("Block3.png",10)
-        block3.center_x=500
-        block3.center_y=600
-        self.block_3.append(block3)
-
-    def set_up5(self):
-        self.block_4=arcade.SpriteList()
-
-        block4=arcade.Sprite("Block4.png",10)
-        block4.center_x=500
-        block4.center_y=600
-        self.block_4.append(block4)
-
-    def set_up6(self):
-        self.block_5=arcade.SpriteList()
-
-        block5=arcade.Sprite("Block5.png",10)
-        block5.center_x=500
-        block5.center_y=600
-        self.block_5.append(block5)
-
-    def set_up7(self):
-        self.figur_1=arcade.SpriteList()
-
-        figur1=arcade.Sprite("Killua.png",0.6)
-        figur1.center_x=500
-        figur1.center_y=600
-        self.figur_1.append(figur1)
-
-    def set_up8(self):
-        self.figur_2=arcade.SpriteList() 
-
-        figur2=arcade.Sprite("link.png",0.3)
-        figur2.center_x=500
-        figur2.center_y=600
-        self.figur_2.append(figur2)
-
-    def set_up9(self):
-        self.figur_3=arcade.SpriteList() 
-
-        figur3=arcade.Sprite("Gelb.png",1.2)
-        figur3.center_x=500
-        figur3.center_y=600
-        self.figur_3.append(figur3)
-
-    def set_up10(self):
     
         self.block_liste=arcade.SpriteList()
         self.diamant_liste=arcade.SpriteList()
@@ -1297,7 +1225,6 @@ class Labyrinth(arcade.Window):
         self.hintergrundmusik1 = arcade.load_sound("bridge.wav")
         self.player=arcade.play_sound(self.hintergrundmusik1,looping=True)
 
-
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
             self.Killua.change_y = self.geschwindigkeitp
@@ -1377,6 +1304,94 @@ class Labyrinth(arcade.Window):
             trank.center_x=75
             trank.center_y=225
             self.trank_liste.append(trank)
+
+    def set_up2(self):
+        self.anleitungseite_liste=arcade.SpriteList()
+ 
+        anleitungseite=arcade.Sprite("Anleitung.png")
+        anleitungseite.center_x=500
+        anleitungseite.center_y=475
+        self.anleitung_liste.append(anleitungseite)
+
+    def set_up3(self):
+        self.block_1=arcade.SpriteList()
+
+        block1=arcade.Sprite("Block1.png",10)
+        block1.center_x=500
+        block1.center_y=600
+        self.block_1.append(block1)
+
+    def set_up4(self):
+        self.block_2=arcade.SpriteList()
+
+        block2=arcade.Sprite("Block2.png",10)
+        block2.center_x=500
+        block2.center_y=600
+        self.block_2.append(block2)
+
+    def set_up5(self):
+        self.block_3=arcade.SpriteList()
+
+        block3=arcade.Sprite("Block3.png",10)
+        block3.center_x=500
+        block3.center_y=600
+        self.block_3.append(block3)
+
+    def set_up6(self):
+        self.block_4=arcade.SpriteList()
+
+        block4=arcade.Sprite("Block4.png",10)
+        block4.center_x=500
+        block4.center_y=600
+        self.block_4.append(block4)
+
+    def set_up7(self):
+        self.block_5=arcade.SpriteList()
+
+        block5=arcade.Sprite("Block5.png",10)
+        block5.center_x=500
+        block5.center_y=600
+        self.block_5.append(block5)
+
+    def set_up8(self):
+        self.figur_1=arcade.SpriteList()
+
+        figur1=arcade.Sprite("Killua.png",0.6)
+        figur1.center_x=500
+        figur1.center_y=600
+        self.figur_1.append(figur1)
+
+    def set_up9(self):
+        self.figur_2=arcade.SpriteList() 
+
+        figur2=arcade.Sprite("link.png",0.3)
+        figur2.center_x=500
+        figur2.center_y=600
+        self.figur_2.append(figur2)
+
+    def set_up10(self):
+        self.figur_3=arcade.SpriteList() 
+
+        figur3=arcade.Sprite("Gelb.png",1.2)
+        figur3.center_x=500
+        figur3.center_y=600
+        self.figur_3.append(figur3)
+
+    def set_up11(self):
+        self.figur_4=arcade.SpriteList() 
+
+        figur4=arcade.Sprite("Fizzaroli.png",1.4)
+        figur4.center_x=500
+        figur4.center_y=600
+        self.figur_4.append(figur4)
+ 
+    def set_up12(self):
+        self.figur_5=arcade.SpriteList() 
+
+        figur5=arcade.Sprite("Cloud.png",0.7)
+        figur5.center_x=500
+        figur5.center_y=600
+        self.figur_5.append(figur5)
         
     def on_key_release(self, symbol, modifiers):
             if symbol == arcade.key.UP:
@@ -1400,10 +1415,8 @@ class Labyrinth(arcade.Window):
 
     def on_update(self, delta_time):
         if self.phase==0:
-           pass 
+           pass
         if self.phase==1:
-            pass
-        if self.phase==10:
             if self.Killua.center_x<=1001:
                 self.Killua_liste.update()
                 self.physiks_engine.update()
@@ -1427,7 +1440,10 @@ class Labyrinth(arcade.Window):
                     self.geschwindigkeitm= self.geschwindigkeitm*2
             else: 
                 arcade.stop_sound(self.player)
-        
+         
+        if self.phase==2:
+            pass
+    
     def on_draw(self):
         self.clear()
 
@@ -1437,72 +1453,6 @@ class Labyrinth(arcade.Window):
             self.mauern_liste.draw()
             self.anleitung_liste.draw()
         if self.phase==1:
-            self.anleitung_liste.draw()
-        if self.phase==2:
-            self.block_1.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==3:
-            self.block_2.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==4:
-            self.block_3.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==5:
-            self.block_4.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==6:
-            self.block_5.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==7:
-            self.figur_1.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==8:
-            self.figur_2.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==9:
-            self.figur_3.draw()
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
-        if self.phase==10:
             self.block_liste.draw()
             self.diamant_liste.draw()
             self.trank_liste.draw()
@@ -1512,59 +1462,148 @@ class Labyrinth(arcade.Window):
             arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             if self.Killua.center_x>=1001:
                 self.sieg_liste.draw()
+        if self.phase==2:
+            self.anleitung_liste.draw()
+        if self.phase==3:
+            self.block_1.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==4:
+            self.block_2.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==5:
+            self.block_3.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==6:
+            self.block_4.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==7:
+            self.block_5.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",150,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",200,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",250,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",300,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",350,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+
+        if self.phase==8:
+            self.figur_1.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==9:
+            self.figur_2.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==10:
+            self.figur_3.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==11:
+            self.figur_4.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+        if self.phase==12:
+            self.figur_5.draw()
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("1",175,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("2",225,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("3",275,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("4",325,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("5",375,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+
+
 
     def on_mouse_press(self, x, y, button, modifiers):
-        if self.set_up0 or self.phase==0:
+        if self.set_up0:
             if x in range(400,600) and y in range(770,825):
-                self.set_up10()
-                self.phase=10
-            if x in range(340,630) and y in range(475,530):
                 self.set_up1()
                 self.phase=1
-            if x in range(200,400) and y in range(280,335):
+            if x in range(340,630) and y in range(475,530):
                 self.set_up2()
                 self.phase=2
+            if x in range(200,400) and y in range(280,335):
+                self.set_up3()
+                self.phase=3
             if x in range(600,800) and y in range(280,335):
-                self.set_up7()
-                self.phase=7
+                self.set_up8()
+                self.phase=8
                 
-        if self.set_up1 or self.phase==1:
+        if self.set_up2:
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
 
-        if self.set_up2 or self.phase==2:
+        if self.set_up3:
             if x in range (140,160) and y in range(20,45):
-                self.set_up2()
-                self.phase=2
-            if x in range (190,210) and y in range(20,45):
                 self.set_up3()
                 self.phase=3
-            if x in range (240,260) and y in range(20,45):
+            if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
-            if x in range (290,310) and y in range(20,45):
+            if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
-            if x in range (340,360) and y in range(20,45):
+            if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
-
-        if self.set_up7 or self.phase==7:
-            if x in range (165,185) and y in range(20,45):
-                self.set_up2()
+            if x in range (340,360) and y in range(20,45):
+                self.set_up7()
                 self.phase=7
-            if x in range (215,235) and y in range(20,45):
-                self.set_up8()
-                self.phase=8
 
-            if x in range (265,285) and y in range(20,45):
+        if self.set_up8:
+            if x in range (165,185) and y in range(20,45):
+                self.set_up3()
+                self.phase=8
+            if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
+            if x in range (265,285) and y in range(20,45):
+                self.set_up10()
+                self.phase=10
+            if x in range (315,335) and y in range(20,45):
+                self.set_up11()
+                self.phase=11
+            if x in range (365,385) and y in range(20,45):
+                self.set_up12()
+                self.phase=12
 
 
-        if self.set_up10 or self.phase==10:
-            pass
+
            
 
 Labyrinth()

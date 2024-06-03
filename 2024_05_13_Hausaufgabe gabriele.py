@@ -5,3 +5,11 @@
 # Beispiel: summe("abc123") == 444.
 
 # TODO
+
+def summe(string: str) -> int:
+    summe = 0
+    for symbol in string:
+        summe += ord(symbol)
+    return summe
+
+print(summe("abc123"))
