@@ -6,3 +6,12 @@
 # Falls eine negative Zahl übergeben wird, soll 0 zurückgegeben werden.
 
 # TODO
+
+def fakultät(zahl: int) -> int:
+    if zahl < 0:
+        return 0
+    else:
+        return zahl * fakultät(zahl - 1)
+    
+
+print(fakultät("5"))
