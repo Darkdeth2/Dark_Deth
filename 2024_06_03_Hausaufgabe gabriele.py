@@ -8,9 +8,7 @@
 # TODO
 
 def fakultät(zahl: int) -> int:
-    if zahl < 0:
-        return 0
-    else:
+    if zahl>=0:
         return zahl * fakultät(zahl - 1)
     
 

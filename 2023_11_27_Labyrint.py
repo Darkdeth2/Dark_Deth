@@ -1587,7 +1587,7 @@ class Labyrinth(arcade.Window):
 
         if self.set_up8:
             if x in range (165,185) and y in range(20,45):
-                self.set_up3()
+                self.set_up8()
                 self.phase=8
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
@@ -1602,9 +1602,6 @@ class Labyrinth(arcade.Window):
                 self.set_up12()
                 self.phase=12
 
-
-
-           
 
 Labyrinth()
 arcade.run()
