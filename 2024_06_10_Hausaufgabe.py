@@ -9,8 +9,6 @@ def aufsteigend_sortieren(liste: list) -> bool:
     i=0
     
     while i < len(liste):
-        if listei < listei+1:
-            i+1
-            return("true")
-
-        else return("folse")
+        if liste[i] > liste[i+1]:
+            return False
+        return True
