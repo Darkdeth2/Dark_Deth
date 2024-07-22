@@ -9,7 +9,7 @@ class Labyrinth(arcade.Window):
         self.phase=0
         self.set_up0()
         self.block=0
-        self.fogur=0
+
 
     def set_up0(self):
         
@@ -56,27 +56,31 @@ class Labyrinth(arcade.Window):
                     trank.center_x=(19-(19-j))*50+25
                     trank.center_y=(19-i)*50+25
                     self.trank_liste.append(trank)
+                if self.matrix[i][j] == 4:
+                    self.ausgang=arcade.Sprite("Blöcke/Block1.png")
+                    self.ausgang.center_x=(19-(19-j))*50+25
+                    self.ausgang.center_y=(19-i)*50+25
+                    self.ausgang_liste.append(self.ausgang)
 
     def set_up1(self):
     
         self.block_liste=arcade.SpriteList()
         self.diamant_liste=arcade.SpriteList()
-        self.Killua_liste=arcade.SpriteList()
+        self.Spieler_liste=arcade.SpriteList()
         self.ausgang_liste=arcade.SpriteList()
-        self.eingang_liste=arcade.SpriteList()
         self.trank_liste=arcade.SpriteList()
         self.sieg_liste=arcade.SpriteList()
 
 
         self.matrix = [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
-                       [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1],
+                       [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1],
+                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
+                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 3, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
                        [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
@@ -87,7 +91,7 @@ class Labyrinth(arcade.Window):
                        [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1],
                        [1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 1],
-                       [1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+                       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
 
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
@@ -106,26 +110,31 @@ class Labyrinth(arcade.Window):
                     trank.center_x=(19-(19-j))*50+25
                     trank.center_y=(19-i)*50+25
                     self.trank_liste.append(trank)
+                if self.matrix[i][j] == 4:
+                    self.ausgang=arcade.Sprite("Blöcke/Block1.png")
+                    self.ausgang.center_x=(19-(19-j))*50+25
+                    self.ausgang.center_y=(19-i)*50+25
+                    self.ausgang_liste.append(self.ausgang)
+    
 
-        self.Killua=arcade.Sprite("Figuren/Killua.png",0.04)
-        self.Killua.center_x=75
-        self.Killua.center_y=25
-        self.Killua_liste.append(self.Killua)
+        self.Spieler=arcade.Sprite("Figuren/Killua.png",0.04)
+        self.Spieler.center_x=75
+        self.Spieler.center_y=75
+        self.Spieler_liste.append(self.Spieler)
 
         self.sieg=arcade.Sprite("Sieg.png")
         self.sieg.center_x=500
         self.sieg.center_y=475
         self.sieg_liste.append(self.sieg)
 
-        self.physiks_engine = arcade.PhysicsEngineSimple(self.Killua,self.block_liste)
+        self.physiks_engine = arcade.PhysicsEngineSimple(self.Spieler,[self.block_liste,self.ausgang_liste])
         
         self.punkte=0
         self.time=0.0
         self.geschwindigkeitp=2
         self.geschwindigkeitm=-2
 
-        self.hintergrundmusik1 = arcade.load_sound("bridge.wav")
-        self.player=arcade.play_sound(self.hintergrundmusik1,looping=True)
+ 
 
     def set_up2(self):
         self.anleitungseite_liste=arcade.SpriteList()
@@ -217,28 +226,28 @@ class Labyrinth(arcade.Window):
 
     def on_key_press(self, symbol, modifiers):
         if symbol == arcade.key.UP:
-            self.Killua.change_y = self.geschwindigkeitp
+            self.Spieler.change_y = self.geschwindigkeitp
         if symbol == arcade.key.RIGHT:
-            self.Killua.change_x = self.geschwindigkeitp
+            self.Spieler.change_x = self.geschwindigkeitp
         if symbol == arcade.key.DOWN:
-            self.Killua.change_y = self.geschwindigkeitm
+            self.Spieler.change_y = self.geschwindigkeitm
         if symbol == arcade.key.LEFT:
-            self.Killua.change_x = self.geschwindigkeitm
+            self.Spieler.change_x = self.geschwindigkeitm
 
         if symbol == arcade.key.W:
-            self.Killua.change_y = self.geschwindigkeitp
+            self.Spieler.change_y = self.geschwindigkeitp
         if symbol == arcade.key.D:
-            self.Killua.change_x = self.geschwindigkeitp
+            self.Spieler.change_x = self.geschwindigkeitp
         if symbol == arcade.key.S:
-            self.Killua.change_y = self.geschwindigkeitm
+            self.Spieler.change_y = self.geschwindigkeitm
         if symbol == arcade.key.A:
-            self.Killua.change_x = self.geschwindigkeitm
+            self.Spieler.change_x = self.geschwindigkeitm
 
         if symbol == arcade.key.Q:
             arcade.close_window()
         if symbol == arcade.key.R:
-            self.Killua.center_x=75
-            self.Killua.center_y=25
+            self.Spieler.center_x=75
+            self.Spieler.center_y=25
 
             self.time=0.0
             self.punkte=0
@@ -297,58 +306,47 @@ class Labyrinth(arcade.Window):
         
     def on_key_release(self, symbol, modifiers):
             if symbol == arcade.key.UP:
-                self.Killua.change_y = 0
+                self.Spieler.change_y = 0
             if symbol == arcade.key.RIGHT:
-                self.Killua.change_x = 0
+                self.Spieler.change_x = 0
             if symbol == arcade.key.DOWN:
-                self.Killua.change_y = 0
+                self.Spieler.change_y = 0
             if symbol == arcade.key.LEFT:
-                self.Killua.change_x = 0
+                self.Spieler.change_x = 0
     
             if symbol == arcade.key.W:
-                self.Killua.change_y = 0
+                self.Spieler.change_y = 0
             if symbol == arcade.key.D:
-                self.Killua.change_x = 0
+                self.Spieler.change_x = 0
             if symbol == arcade.key.S:
-                self.Killua.change_y = 0
+                self.Spieler.change_y = 0
             if symbol == arcade.key.A:
-                self.Killua.change_x = 0
+                self.Spieler.change_x = 0
 
 
     def on_update(self, delta_time):
         if self.phase==1:
-            if self.Killua.center_x<=1001:
-                self.Killua_liste.update()
+            if self.Spieler.center_x<=1001:
+                self.Spieler_liste.update()
                 self.physiks_engine.update()
                 self.ausgang_liste.update()
                 self.trank_liste.update()
-                diamant_liste=arcade.check_for_collision_with_list(self.Killua,self.diamant_liste)
-                trank_hitliste=arcade.check_for_collision_with_list(self.Killua,self.trank_liste)
+                diamant_liste=arcade.check_for_collision_with_list(self.Spieler,self.diamant_liste)
+                trank_hitliste=arcade.check_for_collision_with_list(self.Spieler,self.trank_liste)
                 self.time+= delta_time
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
-                    #self.hintergrundmusik3= arcade.load_sound("bonus.wav")
-                    #self.player=arcade.play_sound(self.hintergrundmusik3)
                     self.punkte+=1
-                    #if self.punkte==0:
-                    #   self.ausgang.kill()
-                
+                   
                 for trank in trank_hitliste: 
                     trank.kill()
-                    #self.hintergrundmusik4 = arcade.load_sound("thunder.wav")
-                    #self.player=arcade.play_sound(self.hintergrundmusik4)
                     self.geschwindigkeitp= self.geschwindigkeitp*2
                     self.geschwindigkeitm= self.geschwindigkeitm*2
-                if self.punkte==0:
+                if  self.punkte==9:
                     self.matrix[4][19]=0
                     self.Labyrint_update()
-                if self.Killua.center_y >= 75:
-                    print(339)
-                    self.matrix[19][1]=1
-                    self.Labyrint_update()
-            #else: 
-             #   arcade.stop_sound(self.player)
-         
+                
+                print (self.punkte)
     def on_draw(self):
         self.clear()
 
@@ -361,14 +359,13 @@ class Labyrinth(arcade.Window):
             self.block_liste.draw()
             self.diamant_liste.draw()
             self.trank_liste.draw()
-            self.Killua_liste.draw()
+            self.Spieler_liste.draw()
             self.ausgang_liste.draw()
             arcade.draw_text(9-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            if self.Killua.center_x>=1001:
+            if self.Spieler.center_x>=1001:
                 self.sieg_liste.draw()
-            #if self.Killua.center_x<=75:
-            #    self.eingang_liste.draw()
+           
         if self.phase==2:
             self.anleitung_liste.draw()
             arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
@@ -481,44 +478,54 @@ class Labyrinth(arcade.Window):
                 self.set_up3()
                 self.phase=3
                 self.block=1
+                self.blöcke=1
             if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
                 self.block=2
+                self.blöcke=2
             if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
                 self.block=3
+                self.blöcke=3
             if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
                 self.block=4
+                self.blöcke=4
             if x in range (340,360) and y in range(20,45):
                 self.set_up7()
                 self.phase=7
                 self.block=5
+                self.blöcke=5
 
         if self.set_up8:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.figuren=1
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.figuren=2
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.figuren=3
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.figuren=4
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.figuren=5
 
 
 Labyrinth()
