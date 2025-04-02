@@ -1,0 +1,29 @@
+import arcade
+
+class Labyrinth(arcade.Window):
+    def __init__(self):
+        super().__init__(800, 600, "Change Block Texture Example")
+        self.block = None
+
+    def setup(self):
+        # Block erstellen und Texturen hinzufügen
+        self.block = arcade.Sprite()
+        self.block.textures = [
+            arcade.load_texture("Blöcke/Block1.png"),  # Textur für Block1
+            arcade.load_texture("Blöcke/Block2.png")   # Textur für Block2
+        ]
+        self.block.set_texture(0)  # Standardmäßig Block1 setzen
+        self.block.center_x = 400
+        self.block.center_y = 300
+
+    def on_draw(self):
+        arcade.start_render()
+        self.block.draw()
+
+    def on_mouse_press(self, x, y, button, modifiers):
+        # Ändere die Textur zu Block2 bei Mausklick
+        self.block.set_texture(1)
+
+game = Labyrinth()
+game.setup()
+arcade.run()
