@@ -9,6 +9,9 @@ class Labyrinth(arcade.Window):
         self.phase=0
         self.set_up0()
         self.block=0
+        # selected figure number (1..5); default to first
+        self.figur=1
+        # legacy variable left over in original source
         self.fogur=0
 
     def set_up0(self):
@@ -104,17 +107,19 @@ class Labyrinth(arcade.Window):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 1:
                         block=arcade.Sprite("Blöcke/Block1.png")
-                        #self.block=arcade.Sprite()
-                        #self.block.texture = [
-                        #    arcade.load_texture("Blöcke/Block1.png"),
-                        #    arcade.load_texture("Blöcke/Block2.png"),
-                        #    arcade.load_texture("Blöcke/Block3.png"),
-                        #    arcade.load_texture("Blöcke/Block4.png"),
-                        #    arcade.load_texture("Blöcke/Block5.png"),
-                        #]
-                        block.set_texture(0)
-                        block.center_x=(19-(19-j))*50+25
-                        block.center_y=(19-i)*50+25
+                        if self.block == 1:
+                            block.texture = arcade.load_texture("Blöcke/Block1.png")
+                        elif self.block == 2:
+                            block.texture = arcade.load_texture("Blöcke/Block2.png")
+                        elif self.block == 3:
+                            block.texture = arcade.load_texture("Blöcke/Block3.png")
+                        elif self.block == 4:
+                            block.texture = arcade.load_texture("Blöcke/Block4.png")
+                        elif self.block == 5:
+                            block.texture = arcade.load_texture("Blöcke/Block5.png")
+                        # use the local sprite variable, not the integer stored in self.block
+                        block.center_x = (19-(19-j))*50+25
+                        block.center_y = (19-i)*50+25
                         self.block_liste.append(block)
                 if self.matrix[i][j] == 2:
                         self.diamant=arcade.Sprite("diamant.png",0.09)
@@ -132,18 +137,19 @@ class Labyrinth(arcade.Window):
                         self.ausgang.center_y=(19-i)*50+25
                         self.block_liste.append(self.ausgang)
                 if self.matrix[i][j] ==5:
-                        self.Figur=arcade.Sprite("Figuren/Killua.png",0.04)
-                        #self.Figur = arcade.Sprite()
-                        #self.Figur.textures = [
-                        #    arcade.load_texture("Figuren/Killua.png"),
-                        #    arcade.load_texture("Figuren/link.png"),
-                        #    arcade.load_texture("Figuren/Gelb.png"),
-                        #    arcade.load_texture("Figuren/Fizzaroli.png"),
-                        #    arcade.load_texture("Figuren/Cloud.png"),
-                        #    ]
-                        self.Figur.set_texture(0)
-                        self.Figur.center_x=(19-(19-j))*50+25
-                        self.Figur.center_y=(19-i)*50+25
+                        # choose the sprite based on the currently selected character
+                        fig_map_game = {
+                            1: "Figuren/Killua.png",
+                            2: "Figuren/link.png",
+                            3: "Figuren/Gelb.png",
+                            4: "Figuren/Fizzaroli.png",
+                            5: "Figuren/Cloud.png",
+                        }
+                        path = fig_map_game.get(getattr(self, "figur", 1), "Figuren/Killua.png")
+                        self.Figur = arcade.Sprite(path, 0.04)
+                        # optional: could vary scale per character if desired
+                        self.Figur.center_x = (19-(19-j))*50+25
+                        self.Figur.center_y = (19-i)*50+25
                         self.Figur_liste.append(self.Figur)
 
         self.sieg=arcade.Sprite("Sieg.png")
@@ -233,7 +239,24 @@ class Labyrinth(arcade.Window):
                             self.ausgang.center_y=(19-i)*50+25
                             self.block_liste.append(self.ausgang)
                     if self.matrix[i][j] ==5:
-                        self.Figur=arcade.Sprite("Figuren/Killua.png",0.04)
+                        # choose figure based on current selection when resetting
+                        fig_map_game = {
+                            1: "Figuren/Killua.png",
+                            2: "Figuren/link.png",
+                            3: "Figuren/Gelb.png",
+                            4: "Figuren/Fizzaroli.png",
+                            5: "Figuren/Cloud.png",
+                        }
+                        scale_map = {
+                            1: 0.04,  # Killua
+                            2: 0.05,  # link, etwas größer
+                            3: 0.03,  # Gelb, kleiner
+                            4: 0.06,  # Fizzaroli, größer
+                            5: 0.04,  # Cloud
+                        }
+                        path = fig_map_game.get(getattr(self, "figur", 1), "Figuren/Killua.png")
+                        scale = scale_map.get(getattr(self, "figur", 1), 0.04)
+                        self.Figur = arcade.Sprite(path, scale)
                         self.Figur.center_x=(19-(19-j))*50+25
                         self.Figur.center_y=(19-i)*50+25
                         self.Figur_liste.append(self.Figur)
@@ -399,6 +422,8 @@ class Labyrinth(arcade.Window):
         figur1.center_x=500
         figur1.center_y=600
         self.figur_1.append(figur1)
+        # default selection matches displayed sprite
+        self.figur = 1
 
     def set_up9(self):
 
@@ -422,6 +447,7 @@ class Labyrinth(arcade.Window):
         figur2.center_x=500
         figur2.center_y=600
         self.figur_2.append(figur2)
+        self.figur = 2
 
     def set_up10(self):
 
@@ -445,6 +471,7 @@ class Labyrinth(arcade.Window):
         figur3.center_x=500
         figur3.center_y=600
         self.figur_3.append(figur3)
+        self.figur = 3
 
     def set_up11(self):
 
@@ -468,6 +495,7 @@ class Labyrinth(arcade.Window):
         figur4.center_x=500
         figur4.center_y=600
         self.figur_4.append(figur4)
+        self.figur = 4
  
     def set_up12(self):
 
@@ -490,6 +518,74 @@ class Labyrinth(arcade.Window):
         figur5.center_x=500
         figur5.center_y=600
         self.figur_5.append(figur5)
+        self.figur = 5
+        
+    def update_current_preview_texture(self):
+        """Update the preview sprite shown in the selection dialog.
+
+        Works for both block selection (phases 3–7) and figure selection
+        (phases 8–12). The method chooses which group to mutate based on
+        ``self.phase`` and uses ``self.block`` or ``self.figur`` as the
+        currently selected number.
+        """
+        preview = None
+        texture_path = None
+
+        #------- block preview handling -------
+        if self.phase in range(3, 8):
+            if not hasattr(self, "block"):
+                return
+            if self.block not in (1, 2, 3, 4, 5):
+                return
+            texture_path = f"Blöcke/Block{self.block}.png"
+            if self.phase == 3 and hasattr(self, "block_1") and len(self.block_1) > 0:
+                preview = self.block_1[0]
+            elif self.phase == 4 and hasattr(self, "block_2") and len(self.block_2) > 0:
+                preview = self.block_2[0]
+            elif self.phase == 5 and hasattr(self, "block_3") and len(self.block_3) > 0:
+                preview = self.block_3[0]
+            elif self.phase == 6 and hasattr(self, "block_4") and len(self.block_4) > 0:
+                preview = self.block_4[0]
+            elif self.phase == 7 and hasattr(self, "block_5") and len(self.block_5) > 0:
+                preview = self.block_5[0]
+        #------- figure preview handling -------
+        elif self.phase in range(8, 13):
+            if not hasattr(self, "figur"):
+                return
+            if self.figur not in (1, 2, 3, 4, 5):
+                return
+            # map numbers to filenames seen earlier in setup routines
+            fig_map = {
+                1: "Figuren/Killua.png",
+                2: "Figuren/link.png",
+                3: "Figuren/Gelb.png",
+                4: "Figuren/Fizzaroli.png",
+                5: "Figuren/Cloud.png",
+            }
+            texture_path = fig_map[self.figur]
+            if self.phase == 8 and hasattr(self, "figur_1") and len(self.figur_1) > 0:
+                preview = self.figur_1[0]
+            elif self.phase == 9 and hasattr(self, "figur_2") and len(self.figur_2) > 0:
+                preview = self.figur_2[0]
+            elif self.phase == 10 and hasattr(self, "figur_3") and len(self.figur_3) > 0:
+                preview = self.figur_3[0]
+            elif self.phase == 11 and hasattr(self, "figur_4") and len(self.figur_4) > 0:
+                preview = self.figur_4[0]
+            elif self.phase == 12 and hasattr(self, "figur_5") and len(self.figur_5) > 0:
+                preview = self.figur_5[0]
+        else:
+            # not a selection phase
+            return
+
+        if preview is None or texture_path is None:
+            return
+        try:
+            tex = arcade.load_texture(texture_path)
+        except Exception as e:
+            print(f"could not load texture {texture_path}: {e}")
+            return
+        preview.texture = tex
+        print(f"preview sprite updated to {texture_path}")
         
     def on_key_release(self, symbol, modifiers):
             if symbol == arcade.key.UP:
@@ -690,35 +786,42 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.block.set_texture(0)
+            # area around the text "Wählen" – update the preview texture to the currently
+            # selected block (self.block holds the number).
+            if x in range(300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         if self.phase ==4 and self.set_up4_active:
             if x in range (140,160) and y in range(20,45):
                 self.set_up3()
                 self.phase=3
                 self.block=1
+                self.update_current_preview_texture()
             if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
                 self.block=2
+                self.update_current_preview_texture()
             if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
                 self.block=3
+                self.update_current_preview_texture()
             if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
                 self.block=4
+                self.update_current_preview_texture()
             if x in range (340,360) and y in range(20,45):
                 self.set_up7()
                 self.phase=7
                 self.block=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.block.set_texture(1)
+            if x in range(300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
 
         if self.phase == 5 and self.set_up5_active:
@@ -726,27 +829,32 @@ class Labyrinth(arcade.Window):
                 self.set_up3()
                 self.phase=3
                 self.block=1
+                self.update_current_preview_texture()
             if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
                 self.block=2
+                self.update_current_preview_texture()
             if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
                 self.block=3
+                self.update_current_preview_texture()
             if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
                 self.block=4
+                self.update_current_preview_texture()
             if x in range (340,360) and y in range(20,45):
                 self.set_up7()
                 self.phase=7
                 self.block=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.block.set_texture(2)
+            if x in range(300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         
         if self.phase == 6 and self.set_up6_active:
@@ -754,191 +862,224 @@ class Labyrinth(arcade.Window):
                 self.set_up3()
                 self.phase=3
                 self.block=1
+                self.update_current_preview_texture()
             if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
                 self.block=2
+                self.update_current_preview_texture()
             if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
                 self.block=3
+                self.update_current_preview_texture()
             if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
                 self.block=4
+                self.update_current_preview_texture()
             if x in range (340,360) and y in range(20,45):
                 self.set_up7()
                 self.phase=7
                 self.block=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.block.set_texture(3)
+            if x in range(300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         if self.phase == 7 and self.set_up7_active:
             if x in range (140,160) and y in range(20,45):
                 self.set_up3()
                 self.phase=3
                 self.block=1
+                self.update_current_preview_texture()
             if x in range (190,210) and y in range(20,45):
                 self.set_up4()
                 self.phase=4
                 self.block=2
+                self.update_current_preview_texture()
             if x in range (240,260) and y in range(20,45):
                 self.set_up5()
                 self.phase=5
                 self.block=3
+                self.update_current_preview_texture()
             if x in range (290,310) and y in range(20,45):
                 self.set_up6()
                 self.phase=6
                 self.block=4
+                self.update_current_preview_texture()
             if x in range (340,360) and y in range(20,45):
                 self.set_up7()
                 self.phase=7
                 self.block=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.block.set_texture(4)
+            if x in range(300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         if self.phase == 8 and self.set_up8_active:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.update_current_preview_texture()
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.update_current_preview_texture()
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.update_current_preview_texture()
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.update_current_preview_texture()
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.Figur.set_texture(0)
+            if x in range (300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         if self.phase == 9 and self.set_up9_active:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.update_current_preview_texture()
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.update_current_preview_texture()
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.update_current_preview_texture()
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.update_current_preview_texture()
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #   self.Figur.set_texture(1)
+            if x in range (300,700) and y in range(100,250):
+                self.update_current_preview_texture()
         
         if self.phase == 10 and self.set_up10_active:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.update_current_preview_texture()
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.update_current_preview_texture()
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.update_current_preview_texture()
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.update_current_preview_texture()
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.Figur.set_texture(2)
+            if x in range (300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
         if self.phase == 11 and self.set_up11_active:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.update_current_preview_texture()
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.update_current_preview_texture()
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.update_current_preview_texture()
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.update_current_preview_texture()
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.Figur.set_texture(3)
+            if x in range (300,700) and y in range(100,250):
+                self.update_current_preview_texture()
         
         if self.phase == 12 and self.set_up12_active:
             if x in range (165,185) and y in range(20,45):
                 self.set_up8()
                 self.phase=8
                 self.figur=1
+                self.update_current_preview_texture()
             if x in range (215,235) and y in range(20,45):
                 self.set_up9()
                 self.phase=9
                 self.figur=2
+                self.update_current_preview_texture()
             if x in range (265,285) and y in range(20,45):
                 self.set_up10()
                 self.phase=10
                 self.figur=3
+                self.update_current_preview_texture()
             if x in range (315,335) and y in range(20,45):
                 self.set_up11()
                 self.phase=11
                 self.figur=4
+                self.update_current_preview_texture()
             if x in range (365,385) and y in range(20,45):
                 self.set_up12()
                 self.phase=12
                 self.figur=5
+                self.update_current_preview_texture()
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            #if x in range (300,700) and y in range(100,250):
-            #    self.Figur.set_texture(4)
-            #    self.set_up0()
+            if x in range (300,700) and y in range(100,250):
+                self.update_current_preview_texture()
 
 window = Labyrinth()
-arcade.run()
 arcade.run()
