@@ -76,7 +76,7 @@ class Labyrinth(arcade.Window):
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
                        [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
+                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0,],
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
@@ -337,24 +337,24 @@ class Labyrinth(arcade.Window):
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
                     self.punkte+=1
-<<<<<<< HEAD
+
                    
-=======
+
                     # if self.punkte==0:
                     #    print("bhjsaa")
                     #    self.ausgang.kill()
                 
->>>>>>> 4c8a70bb3704f0418a7f8b9037b547edbeb259ef
+
                 for trank in trank_hitliste: 
                     trank.kill()
                     self.geschwindigkeitp= self.geschwindigkeitp*2
                     self.geschwindigkeitm= self.geschwindigkeitm*2
-<<<<<<< HEAD
+
                 if  self.punkte==9:
-=======
+
                 if self.punkte==9:
                     print ("hgfhg")
->>>>>>> 4c8a70bb3704f0418a7f8b9037b547edbeb259ef
+
                     self.matrix[4][19]=0
                     self.Labyrint_update()
                 

@@ -103,19 +103,19 @@ class Labyrinth(arcade.Window):
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 1:
-                        #block=arcade.Sprite("Blöcke/Block1.png")
-                        self.block=arcade.Sprite()
-                        self.block.texture = [
-                            arcade.load_texture("Blöcke/Block1.png"),
-                            arcade.load_texture("Blöcke/Block2.png"),
-                            arcade.load_texture("Blöcke/Block3.png"),
-                            arcade.load_texture("Blöcke/Block4.png"),
-                            arcade.load_texture("Blöcke/Block5.png"),
-                        ]
-                        self.block.set_texture(0)
-                        self.block.center_x=(19-(19-j))*50+25
-                        self.block.center_y=(19-i)*50+25
-                        self.block_liste.append(self.block)
+                        block=arcade.Sprite("Blöcke/Block1.png")
+                        #self.block=arcade.Sprite()
+                        #self.block.texture = [
+                        #    arcade.load_texture("Blöcke/Block1.png"),
+                        #    arcade.load_texture("Blöcke/Block2.png"),
+                        #    arcade.load_texture("Blöcke/Block3.png"),
+                        #    arcade.load_texture("Blöcke/Block4.png"),
+                        #    arcade.load_texture("Blöcke/Block5.png"),
+                        #]
+                        block.set_texture(0)
+                        block.center_x=(19-(19-j))*50+25
+                        block.center_y=(19-i)*50+25
+                        self.block_liste.append(block)
                 if self.matrix[i][j] == 2:
                         self.diamant=arcade.Sprite("diamant.png",0.09)
                         self.diamant.center_x=(19-(19-j))*50+25
@@ -132,15 +132,15 @@ class Labyrinth(arcade.Window):
                         self.ausgang.center_y=(19-i)*50+25
                         self.block_liste.append(self.ausgang)
                 if self.matrix[i][j] ==5:
-                        #self.Figur=arcade.Sprite("Figuren/Killua.png",0.04)
-                        self.Figur = arcade.Sprite()
-                        self.Figur.textures = [
-                            arcade.load_texture("Figuren/Killua.png"),
-                            arcade.load_texture("Figuren/link.png"),
-                            arcade.load_texture("Figuren/Gelb.png"),
-                            arcade.load_texture("Figuren/Fizzaroli.png"),
-                            arcade.load_texture("Figuren/Cloud.png"),
-                            ]
+                        self.Figur=arcade.Sprite("Figuren/Killua.png",0.04)
+                        #self.Figur = arcade.Sprite()
+                        #self.Figur.textures = [
+                        #    arcade.load_texture("Figuren/Killua.png"),
+                        #    arcade.load_texture("Figuren/link.png"),
+                        #    arcade.load_texture("Figuren/Gelb.png"),
+                        #    arcade.load_texture("Figuren/Fizzaroli.png"),
+                        #    arcade.load_texture("Figuren/Cloud.png"),
+                        #    ]
                         self.Figur.set_texture(0)
                         self.Figur.center_x=(19-(19-j))*50+25
                         self.Figur.center_y=(19-i)*50+25
@@ -690,8 +690,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.block.set_texture(0)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.block.set_texture(0)
 
         if self.phase ==4 and self.set_up4_active:
             if x in range (140,160) and y in range(20,45):
@@ -717,8 +717,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.block.set_texture(1)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.block.set_texture(1)
 
 
         if self.phase == 5 and self.set_up5_active:
@@ -745,8 +745,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.block.set_texture(2)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.block.set_texture(2)
 
         
         if self.phase == 6 and self.set_up6_active:
@@ -773,8 +773,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.block.set_texture(3)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.block.set_texture(3)
 
         if self.phase == 7 and self.set_up7_active:
             if x in range (140,160) and y in range(20,45):
@@ -800,8 +800,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.block.set_texture(4)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.block.set_texture(4)
 
         if self.phase == 8 and self.set_up8_active:
             if x in range (165,185) and y in range(20,45):
@@ -827,8 +827,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.Figur.set_texture(0)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.Figur.set_texture(0)
 
         if self.phase == 9 and self.set_up9_active:
             if x in range (165,185) and y in range(20,45):
@@ -854,8 +854,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.Figur.set_texture(1)
+            #if x in range (300,700) and y in range(100,250):
+            #   self.Figur.set_texture(1)
         
         if self.phase == 10 and self.set_up10_active:
             if x in range (165,185) and y in range(20,45):
@@ -881,8 +881,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.Figur.set_texture(2)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.Figur.set_texture(2)
 
         if self.phase == 11 and self.set_up11_active:
             if x in range (165,185) and y in range(20,45):
@@ -908,8 +908,8 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.Figur.set_texture(3)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.Figur.set_texture(3)
         
         if self.phase == 12 and self.set_up12_active:
             if x in range (165,185) and y in range(20,45):
@@ -935,8 +935,10 @@ class Labyrinth(arcade.Window):
             if x in range(800,940) and y in range(0,100):
                 self.set_up0()
                 self.phase=0
-            if x in range (300,700) and y in range(100,250):
-                self.Figur.set_texture(4)
+            #if x in range (300,700) and y in range(100,250):
+            #    self.Figur.set_texture(4)
+            #    self.set_up0()
 
-Labyrinth()
+window = Labyrinth()
+arcade.run()
 arcade.run()
