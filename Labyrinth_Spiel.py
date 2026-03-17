@@ -247,16 +247,9 @@ class Labyrinth(arcade.Window):
                             4: "Figuren/Fizzaroli.png",
                             5: "Figuren/Cloud.png",
                         }
-                        scale_map = {
-                            1: 0.04,  # Killua
-                            2: 0.05,  # link, etwas größer
-                            3: 0.03,  # Gelb, kleiner
-                            4: 0.06,  # Fizzaroli, größer
-                            5: 0.04,  # Cloud
-                        }
                         path = fig_map_game.get(getattr(self, "figur", 1), "Figuren/Killua.png")
-                        scale = scale_map.get(getattr(self, "figur", 1), 0.04)
-                        self.Figur = arcade.Sprite(path, scale)
+                        self.Figur = arcade.Sprite(path)
+                        self.Figur.scale = 40 / self.Figur.texture.width
                         self.Figur.center_x=(19-(19-j))*50+25
                         self.Figur.center_y=(19-i)*50+25
                         self.Figur_liste.append(self.Figur)
