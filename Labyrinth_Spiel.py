@@ -15,6 +15,7 @@ class Labyrinth(arcade.Window):
         self.fogur=0
 
     def set_up0(self):
+        self.phase = 0
 
         self.set_up0_active=True
         self.set_up1_active=False
@@ -184,10 +185,13 @@ class Labyrinth(arcade.Window):
 
         if symbol == arcade.key.Q:
             arcade.close_window()
-        if symbol == arcade.key.R:
-            #self.Figur.center_x=75
-            #self.Figur.center_y=25
 
+        if symbol == arcade.key.H:
+            self.set_up0()
+            self.phase = 0
+
+        if symbol == arcade.key.R:
+        
             self.time=0.0
             self.punkte=0
             self.geschwindigkeitp=2
@@ -249,7 +253,7 @@ class Labyrinth(arcade.Window):
                         }
                         path = fig_map_game.get(getattr(self, "figur", 1), "Figuren/Killua.png")
                         self.Figur = arcade.Sprite(path)
-                        self.Figur.scale = 40 / self.Figur.texture.width
+                        self.Figur.scale = 40 / self.Figur.texture.height
                         self.Figur.center_x=(19-(19-j))*50+25
                         self.Figur.center_y=(19-i)*50+25
                         self.Figur_liste.append(self.Figur)
