@@ -379,12 +379,11 @@ class Labyrinth(arcade.Window):
 
         self.figur_2=arcade.SpriteList() 
 
-        figur2=arcade.Sprite("Figuren/link.png",0.8)
+        figur2=arcade.Sprite("Figuren/link.png",0.2)
         figur2.center_x=500
         figur2.center_y=600
         self.figur_2.append(figur2)
         self.figur = 2
-
    
    
     def set_up10(self):
@@ -461,9 +460,9 @@ class Labyrinth(arcade.Window):
         figur5.center_y=600
         self.figur_5.append(figur5)
         self.figur = 5
-        
-   
-   
+
+
+
     def update_current_preview_texture(self):
         """Update the preview sprite shown in the selection dialog.
 
@@ -1008,7 +1007,7 @@ class Labyrinth(arcade.Window):
 
     def on_update(self, delta_time):
         if self.phase==1:
-            if self.Figur.center_x<=1001 or self.Figur.center_y<=1001 or self.Figur.center_x>=0 or self.Figur.center_y>=0:
+            if self.Figur.center_x<=1001 or self.Figur.center_y<=1001 or self.Figur.center_x>=1 or self.Figur.center_y>=1:
                 self.Figur_liste.update()
                 self.physiks_engine.update()
                 self.ausgang_liste.update()

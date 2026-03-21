@@ -1,5 +1,5 @@
 import arcade
-arcade.open_window(1000,1000, "Koordinatensystem")
+arcade.open_window(600,600, "Koordinatensystem")
 arcade.set_background_color(arcade.color.BLACK)
 arcade.start_render()
 

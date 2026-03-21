@@ -350,7 +350,6 @@ class Labyrinth(arcade.Window):
                     self.geschwindigkeitp= self.geschwindigkeitp*2
                     self.geschwindigkeitm= self.geschwindigkeitm*2
 
-                if  self.punkte==9:
 
                 if self.punkte==9:
                     print ("hgfhg")
