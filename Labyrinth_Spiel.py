@@ -93,7 +93,7 @@ class Labyrinth(arcade.Window):
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
                        [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
+                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1],
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
@@ -102,7 +102,7 @@ class Labyrinth(arcade.Window):
                        [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
                        [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1],
+                       [4, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 1],
                        [1, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1],
@@ -379,7 +379,7 @@ class Labyrinth(arcade.Window):
 
         self.figur_2=arcade.SpriteList() 
 
-        figur2=arcade.Sprite("Figuren/link.png",0.15)
+        figur2=arcade.Sprite("Figuren/link.png",0.8)
         figur2.center_x=500
         figur2.center_y=600
         self.figur_2.append(figur2)
@@ -1008,7 +1008,7 @@ class Labyrinth(arcade.Window):
 
     def on_update(self, delta_time):
         if self.phase==1:
-            if self.Figur.center_x<=1001:
+            if self.Figur.center_x<=1001 or self.Figur.center_y<=1001 or self.Figur.center_x>=0 or self.Figur.center_y>=0:
                 self.Figur_liste.update()
                 self.physiks_engine.update()
                 self.ausgang_liste.update()
@@ -1049,6 +1049,12 @@ class Labyrinth(arcade.Window):
             arcade.draw_text(9-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             if self.Figur.center_x>=1001:
+                self.sieg_liste.draw()
+            if self.Figur.center_y>=1001:
+                self.sieg_liste.draw()
+            if self.Figur.center_x<=0:
+                self.sieg_liste.draw()
+            if self.Figur.center_y<=0:
                 self.sieg_liste.draw()
 
         if self.phase==2:
