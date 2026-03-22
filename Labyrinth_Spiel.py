@@ -35,7 +35,6 @@ class Labyrinth(arcade.Window):
 
         self.figuren_liste=arcade.SpriteList()
         self.mauern_liste=arcade.SpriteList()
-       # self.anleitung_liste=arcade.SpriteList()
 
         figuren=arcade.Sprite("Komandos/K_Figuren.png")
         figuren.center_x=700
@@ -1010,12 +1009,12 @@ class Labyrinth(arcade.Window):
         self.clear()
 
         if self.phase==0:
-            #self.start_liste.draw()
-            self.figuren_liste.draw()
-            self.mauern_liste.draw()
-            #self.anleitung_liste.draw()
+            #self.figuren_liste.draw()
+            #self.mauern_liste.draw()
             arcade.draw_text("Start",500,750,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
             arcade.draw_text("Anleitung",500,500,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Blöcke",300,250,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Figuren",700,250,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
 
         if self.phase==1:
             self.block_liste.draw()
