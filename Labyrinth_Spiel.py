@@ -11,9 +11,7 @@ class Labyrinth(arcade.Window):
         self.phase=0
         self.set_up0()
         self.block=0
-        # selected figure number (1..5); default to first
         self.figur=1
-        # legacy variable left over in original source
         self.fogur=0
 
 
@@ -35,16 +33,9 @@ class Labyrinth(arcade.Window):
         self.set_up11_active=False
         self.set_up12_active=False
 
-        
-        self.start_liste=arcade.SpriteList()
         self.figuren_liste=arcade.SpriteList()
         self.mauern_liste=arcade.SpriteList()
-        self.anleitung_liste=arcade.SpriteList()
-    
-        start=arcade.Sprite("Komandos/K_Start.png")
-        start.center_x=500
-        start.center_y=800
-        self.start_liste.append(start)
+       # self.anleitung_liste=arcade.SpriteList()
 
         figuren=arcade.Sprite("Komandos/K_Figuren.png")
         figuren.center_x=700
@@ -55,11 +46,6 @@ class Labyrinth(arcade.Window):
         mauern.center_x=300
         mauern.center_y=300
         self.mauern_liste.append(mauern)
-
-        anleitung=arcade.Sprite("Komandos/K_Anleitung.png")
-        anleitung.center_x=500
-        anleitung.center_y=500
-        self.anleitung_liste.append(anleitung)
 
  
  
@@ -93,7 +79,7 @@ class Labyrinth(arcade.Window):
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
                        [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1],
+                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
@@ -102,7 +88,7 @@ class Labyrinth(arcade.Window):
                        [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
                        [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
-                       [4, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 1],
+                       [1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 1],
                        [1, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1],
@@ -129,6 +115,7 @@ class Labyrinth(arcade.Window):
                         
                         elif self.block == 5:
                             block.texture = arcade.load_texture("Blöcke/Block5.png")
+
                         block.center_x = (19-(19-j))*50+25
                         block.center_y = (19-i)*50+25
                         self.block_liste.append(block)
@@ -155,7 +142,6 @@ class Labyrinth(arcade.Window):
 
 
                 if self.matrix[i][j] ==5:
-                        # choose the sprite based on the currently selected character
                         fig_map_game = {
                             1: "Figuren/Killua.png",
                             2: "Figuren/link.png",
@@ -167,7 +153,6 @@ class Labyrinth(arcade.Window):
                         self.Figur = arcade.Sprite(path)
                         self.Figur.texture.use_bilinear_filter = True
                         self.Figur.scale = 40 / self.Figur.texture.height
-                        # optional: could vary scale per character if desired
                         self.Figur.center_x = (19-(19-j))*50+25
                         self.Figur.center_y = (19-i)*50+25
                         self.Figur_liste.append(self.Figur)
@@ -356,7 +341,6 @@ class Labyrinth(arcade.Window):
         figur1.center_x=500
         figur1.center_y=600
         self.figur_1.append(figur1)
-        # default selection matches displayed sprite
         self.figur = 1
 
    
@@ -464,17 +448,10 @@ class Labyrinth(arcade.Window):
 
 
     def update_current_preview_texture(self):
-        """Update the preview sprite shown in the selection dialog.
 
-        Works for both block selection (phases 3–7) and figure selection
-        (phases 8–12). The method chooses which group to mutate based on
-        ``self.phase`` and uses ``self.block`` or ``self.figur`` as the
-        currently selected number.
-        """
         preview = None
         texture_path = None
 
-        #------- block preview handling -------
         if self.phase in range(3, 8):
             if not hasattr(self, "block"):
                 return
@@ -496,7 +473,6 @@ class Labyrinth(arcade.Window):
                 return
             if self.figur not in (1, 2, 3, 4, 5):
                 return
-            # map numbers to filenames seen earlier in setup routines
             fig_map = {
                 1: "Figuren/Killua.png",
                 2: "Figuren/link.png",
@@ -596,11 +572,11 @@ class Labyrinth(arcade.Window):
 
     def on_mouse_press(self, x, y, button, modifiers):
         if self.phase == 0 and self.set_up0_active:
-            if x in range(400,600) and y in range(770,825):
+            if x in range(325,660) and y in range(715,770):
                 self.set_up1()
                 self.phase=1
 
-            if x in range(340,630) and y in range(475,530):
+            if x in range(220,775) and y in range(460,520):
                 self.set_up2()
                 self.phase=2
 
@@ -1007,14 +983,14 @@ class Labyrinth(arcade.Window):
 
     def on_update(self, delta_time):
         if self.phase==1:
-            if self.Figur.center_x<=1001 or self.Figur.center_y<=1001 or self.Figur.center_x>=1 or self.Figur.center_y>=1:
+            if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
                 self.Figur_liste.update()
                 self.physiks_engine.update()
                 self.ausgang_liste.update()
                 self.trank_liste.update()
                 diamant_liste=arcade.check_for_collision_with_list(self.Figur,self.diamant_liste)
                 trank_hitliste=arcade.check_for_collision_with_list(self.Figur,self.trank_liste)
-                self.time+= delta_time
+                self.time += delta_time
 
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
@@ -1034,17 +1010,18 @@ class Labyrinth(arcade.Window):
         self.clear()
 
         if self.phase==0:
-            self.start_liste.draw()
+            #self.start_liste.draw()
             self.figuren_liste.draw()
             self.mauern_liste.draw()
-            self.anleitung_liste.draw()
+            #self.anleitung_liste.draw()
+            arcade.draw_text("Start",500,750,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Anleitung",500,500,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
 
         if self.phase==1:
             self.block_liste.draw()
             self.diamant_liste.draw()
             self.trank_liste.draw()
             self.Figur_liste.draw()
-            self.ausgang_liste.draw()
             arcade.draw_text(9-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
             if self.Figur.center_x>=1001:
