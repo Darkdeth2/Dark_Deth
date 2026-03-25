@@ -11,8 +11,8 @@ class Labyrinth(arcade.Window):
         self.phase=0
         self.set_up0()
         self.block=0
-        self.figur=1
-        self.fogur=0
+        #self.figur=1
+        #self.fogur=0
 
 
 
