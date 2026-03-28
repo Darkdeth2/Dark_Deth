@@ -11,8 +11,8 @@ class Labyrinth(arcade.Window):
         self.phase=0
         self.set_up0()
         self.block=0
-        #self.figur=1
-        #self.fogur=0
+        self.figur=1
+        self.fogur=0
 
 
 
@@ -83,7 +83,7 @@ class Labyrinth(arcade.Window):
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
+                       [4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
                        [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
@@ -1008,10 +1008,10 @@ class Labyrinth(arcade.Window):
         self.clear()
 
         if self.phase==0:
-            arcade.draw_text("Start",500,800,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Anleitung",500,600,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Blöcke",500,400,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Figuren",500,200,arcade.color.PHTHALO_BLUE,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Start",500,800,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Anleitung",500,600,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Blöcke",500,400,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Figuren",500,200,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
 
         if self.phase==1:
             self.block_liste.draw()
@@ -1030,7 +1030,21 @@ class Labyrinth(arcade.Window):
                 self.sieg_liste.draw()
 
         if self.phase==2:
-            self.anleitung_liste.draw()
+            arcade.draw_text("Ziel:",150,850,arcade.color.GRAY,60,font_name="Kenney Future")
+            arcade.draw_text("Sammle alle Diamanten",200,775,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("und gehe zum Ausgang",200,725,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("Tasten:",150,625,arcade.color.GRAY,60,font_name="Kenney Future")
+            arcade.draw_text("W/UP:nach oben",200,550,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("S/DOWN:nach unten",200,500,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("D/RIGHT:nach rechts",200,450,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("A/LEFT:nach links",200,400,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("R:Neustart",200,350,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("Q:Spiel beenden",200,300,arcade.color.GRAY,35,font_name="Kenney Future")
+            arcade.draw_text("H:Zum Startbildschirm",200,250,arcade.color.GRAY,35,font_name="Kenney Future")
+
+
+
+            #self.anleitung_liste.draw()
             arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
 
         if self.phase==3:
