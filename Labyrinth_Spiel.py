@@ -33,20 +33,6 @@ class Labyrinth(arcade.Window):
         self.set_up11_active=False
         self.set_up12_active=False
 
-        self.figuren_liste=arcade.SpriteList()
-        self.mauern_liste=arcade.SpriteList()
-        self.anleitung_liste=arcade.SpriteList()
-
-        figuren=arcade.Sprite("Komandos/K_Figuren.png")
-        figuren.center_x=700
-        figuren.center_y=300
-        self.figuren_liste.append(figuren)
-
-        mauern=arcade.Sprite("Komandos/K_Blöcke.png")
-        mauern.center_x=300
-        mauern.center_y=300
-        self.mauern_liste.append(mauern)
-
  
  
     def set_up1(self):
@@ -83,7 +69,7 @@ class Labyrinth(arcade.Window):
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
-                       [4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
+                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
                        [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
@@ -185,11 +171,6 @@ class Labyrinth(arcade.Window):
         self.set_up10_active=False
         self.set_up11_active=False
         self.set_up12_active=False
- 
-        anleitung=arcade.Sprite("Anleitung.png")
-        anleitung.center_x=500
-        anleitung.center_y=475
-        self.anleitung_liste.append(anleitung)
 
    
    
@@ -1041,10 +1022,6 @@ class Labyrinth(arcade.Window):
             arcade.draw_text("R:Neustart",200,350,arcade.color.GRAY,35,font_name="Kenney Future")
             arcade.draw_text("Q:Spiel beenden",200,300,arcade.color.GRAY,35,font_name="Kenney Future")
             arcade.draw_text("H:Zum Startbildschirm",200,250,arcade.color.GRAY,35,font_name="Kenney Future")
-
-
-
-            #self.anleitung_liste.draw()
             arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
 
         if self.phase==3:
