@@ -62,43 +62,36 @@ class Labyrinth(arcade.Window):
         self.sieg_liste=arcade.SpriteList()
 
 
-        self.matrix = [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+        self.matrix = [[1, 1, 1, 1, 1, 1, 1, 4, 1, 4, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
-                       [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 1],
+                       [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 4],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [1, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
+                       [4, 2, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 4],
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
-                       [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1],
+                       [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 4],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 1],
+                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 4],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
-                       [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
-                       [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
+                       [4, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4],
                        [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 1],
+                       [4, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 4],
                        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 1],
-                       [1, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
+                       [4, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1],
-                       [1, 5, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 1],
-                       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]
+                       [4, 5, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 4],
+                       [1, 4, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1, 1, 1, 1]]
 
-        # Alte Ausgangsmarkierung zurücksetzen
-        for i in range(len(self.matrix)):
-            for j in range(len(self.matrix[i])):
-                if self.matrix[i][j] == 4:
-                    self.matrix[i][j] = 1
-
-        # Wandle die Kandidatenmarkierung 8 in normale Wände um, aber sammle die Kandidaten.
+        # Wandle alle Ausgangskandidaten 4 in normale Wände um, aber sammle die Kandidaten.
         candidate_positions = []
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
-                if self.matrix[i][j] == 8:
+                if self.matrix[i][j] == 4:
                     candidate_positions.append((i, j))
                     self.matrix[i][j] = 1
 
         if not candidate_positions:
-            # Fallback: alle echten Wände sind mögliche Ausgangskandidaten
+            # Falls keine expliziten 4 gesetzt sind, kann standardmäßig jede Wand als Auswahl dienen.
             candidate_positions = [
                 (i, j)
                 for i in range(len(self.matrix))
@@ -130,27 +123,27 @@ class Labyrinth(arcade.Window):
                         elif self.block == 5:
                             block.texture = arcade.load_texture("Blöcke/Block5.png")
 
-                        block.center_x = (19-(19-j))*50+25
+                        block.center_x = j*50+25
                         block.center_y = (19-i)*50+25
                         self.block_liste.append(block)
 
                 if self.matrix[i][j] == 2:
                         self.diamant=arcade.Sprite("diamant.png",0.09)
-                        self.diamant.center_x=(19-(19-j))*50+25
+                        self.diamant.center_x=j*50+25
                         self.diamant.center_y=(19-i)*50+25
                         self.diamant_liste.append(self.diamant)
 
 
                 if self.matrix[i][j] == 3:
                         trank=arcade.Sprite("Trank.png",0.08)
-                        trank.center_x=(19-(19-j))*50+25
+                        trank.center_x=j*50+25
                         trank.center_y=(19-i)*50+25
                         self.trank_liste.append(trank)
 
 
                 if self.matrix[i][j] == 4:
                         self.ausgang=arcade.Sprite("Blöcke/Block1.png")
-                        self.ausgang.center_x=(19-(19-j))*50+25
+                        self.ausgang.center_x=j*50+25
                         self.ausgang.center_y=(19-i)*50+25
                         self.block_liste.append(self.ausgang)
 
@@ -167,7 +160,7 @@ class Labyrinth(arcade.Window):
                         self.Figur = arcade.Sprite(path)
                         self.Figur.texture.use_bilinear_filter = True
                         self.Figur.scale = 40 / self.Figur.texture.height
-                        self.Figur.center_x = (19-(19-j))*50+25
+                        self.Figur.center_x = j*50+25
                         self.Figur.center_y = (19-i)*50+25
                         self.Figur_liste.append(self.Figur)
 
@@ -575,6 +568,32 @@ class Labyrinth(arcade.Window):
             if symbol == arcade.key.A:
                 self.Figur.change_x = 0
 
+    def on_update(self, delta_time):
+        if self.phase == 1:
+            self.time += delta_time
+            # Kollision mit Diamanten
+            diamant_hit_list = arcade.check_for_collision_with_list(self.Figur, self.diamant_liste)
+            for diamant in diamant_hit_list:
+                diamant.remove_from_sprite_lists()
+                self.punkte += 1
+
+            # Kollision mit Tränken
+            trank_hit_list = arcade.check_for_collision_with_list(self.Figur, self.trank_liste)
+            for trank in trank_hit_list:
+                trank.remove_from_sprite_lists()
+                self.geschwindigkeitp += 1
+                self.geschwindigkeitm -= 1
+
+            # Wenn alle Diamanten gesammelt, Ausgang entfernen
+            if len(self.diamant_liste) == 0 and self.ausgang in self.block_liste:
+                self.block_liste.remove(self.ausgang)
+
+            # Kollision mit Sieg (falls Ausgang entfernt)
+            sieg_hit_list = arcade.check_for_collision_with_list(self.Figur, self.sieg_liste)
+            for sieg in sieg_hit_list:
+                self.phase = 99  # oder was auch immer für Sieg
+
+        self.physiks_engine.update()
 
 
     def on_mouse_press(self, x, y, button, modifiers):
@@ -1001,9 +1020,9 @@ class Labyrinth(arcade.Window):
 
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
-                    self.punkte+=1
+                    self.punkte+=9
 
-                    if self.punkte==9:
+                    if self.punkte==2:
                        self.ausgang.kill()
 
                 for trank in trank_hitliste:
