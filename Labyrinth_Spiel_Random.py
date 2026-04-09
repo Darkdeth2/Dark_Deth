@@ -568,32 +568,6 @@ class Labyrinth(arcade.Window):
             if symbol == arcade.key.A:
                 self.Figur.change_x = 0
 
-    def on_update(self, delta_time):
-        if self.phase == 1:
-            self.time += delta_time
-            # Kollision mit Diamanten
-            diamant_hit_list = arcade.check_for_collision_with_list(self.Figur, self.diamant_liste)
-            for diamant in diamant_hit_list:
-                diamant.remove_from_sprite_lists()
-                self.punkte += 1
-
-            # Kollision mit Tränken
-            trank_hit_list = arcade.check_for_collision_with_list(self.Figur, self.trank_liste)
-            for trank in trank_hit_list:
-                trank.remove_from_sprite_lists()
-                self.geschwindigkeitp += 1
-                self.geschwindigkeitm -= 1
-
-            # Wenn alle Diamanten gesammelt, Ausgang entfernen
-            if len(self.diamant_liste) == 0 and self.ausgang in self.block_liste:
-                self.block_liste.remove(self.ausgang)
-
-            # Kollision mit Sieg (falls Ausgang entfernt)
-            sieg_hit_list = arcade.check_for_collision_with_list(self.Figur, self.sieg_liste)
-            for sieg in sieg_hit_list:
-                self.phase = 99  # oder was auch immer für Sieg
-
-        self.physiks_engine.update()
 
 
     def on_mouse_press(self, x, y, button, modifiers):
@@ -1020,9 +994,9 @@ class Labyrinth(arcade.Window):
 
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
-                    self.punkte+=9
+                    self.punkte+=1
 
-                    if self.punkte==2:
+                    if self.punkte==0:
                        self.ausgang.kill()
 
                 for trank in trank_hitliste:
