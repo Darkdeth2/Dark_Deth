@@ -3,11 +3,7 @@ import arcade
 
 class Labyrinth(arcade.Window):
 
-
-
     def __init__(self):
-        
-    
         super().__init__(1000,1000,"Labyrinth")
         self.phase=0
         self.set_up0()
@@ -34,10 +30,7 @@ class Labyrinth(arcade.Window):
         self.set_up11_active=False
         self.set_up12_active=False
 
- 
- 
     def set_up1(self):
-
         self.set_up0_active=False
         self.set_up1_active=True
         self.set_up2_active=False
@@ -62,7 +55,7 @@ class Labyrinth(arcade.Window):
         self.sieg_liste=arcade.SpriteList()
 
 
-        self.matrix = [[1, 1, 1, 1, 1, 1, 1, 4, 1, 4, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1],
+        self.matrix = [[1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 4, 1, 4, 1, 1, 4, 1, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1],
                        [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 4],
                        [1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
@@ -70,9 +63,9 @@ class Labyrinth(arcade.Window):
                        [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 4],
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
-                       [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 4],
+                       [4, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 4],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
-                       [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+                       [4, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4],
                        [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
                        [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
                        [4, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 4],
@@ -80,29 +73,23 @@ class Labyrinth(arcade.Window):
                        [4, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
                        [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1],
                        [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1],
-                       [4, 5, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 4],
-                       [1, 4, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1, 1, 1, 1]]
+                       [4, 5, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 4],
+                       [1, 4, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1]]
 
-        # Wandle alle Ausgangskandidaten 4 in normale Wände um, aber sammle die Kandidaten.
         candidate_positions = []
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 4:
                     candidate_positions.append((i, j))
                     self.matrix[i][j] = 1
-
-        #if not candidate_positions:
-            # Falls keine expliziten 4 gesetzt sind, kann standardmäßig jede Wand als Auswahl dienen.
-            #candidate_positions = [
-                #(i, j)
-               # for i in range(len(self.matrix))
-               # for j in range(len(self.matrix[i]))
-              #  if self.matrix[i][j] == 1
-         #   ]
+                #if self.matrix[i][j] == 5:
+                    #candidate_positions.append((i, j))
+                    #self.matrix[i][j] = 0
 #
         if candidate_positions:
             ausgang_i, ausgang_j = random.choice(candidate_positions)
             self.matrix[ausgang_i][ausgang_j] = 4
+
 
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
@@ -568,7 +555,6 @@ class Labyrinth(arcade.Window):
 
             if symbol == arcade.key.A:
                 self.Figur.change_x = 0
-
     def on_update(self, delta_time):
         if self.phase==1:
             if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
@@ -585,7 +571,7 @@ class Labyrinth(arcade.Window):
                     self.punkte+=1
 
                     if self.punkte==9:
-                       self.block_liste.remove(self.ausgang)
+                       self.ausgang.kill()
 
                 for trank in trank_hitliste:
                     trank.kill()
@@ -1001,6 +987,7 @@ class Labyrinth(arcade.Window):
 
             if x in range (300,700) and y in range(100,250):
                 self.update_current_preview_texture()
+
 
 
     def on_update(self, delta_time):
