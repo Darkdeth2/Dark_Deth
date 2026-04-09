@@ -1,49 +1,50 @@
 import random
 import arcade
 
+
 class Labyrinth(arcade.Window):
 
     def __init__(self):
         super().__init__(1000,1000,"Labyrinth")
         self.phase=0
-        self.set_up0()
+        self.set_up_Startseite()
         self.block=0
         self.figur=1
         self.fogur=0
 
 
 
-    def set_up0(self):
+    def set_up_Startseite(self):
         self.phase = 0
 
-        self.set_up0_active=True
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=True
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
-    def set_up1(self):
-        self.set_up0_active=False
-        self.set_up1_active=True
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+    def set_up_Spiel(self):
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=True
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
     
         self.block_liste=arcade.SpriteList()
@@ -165,39 +166,39 @@ class Labyrinth(arcade.Window):
 
 
 
-    def set_up2(self):
+    def set_up_Anleitung(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=True
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=True
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
    
    
-    def set_up3(self):
+    def set_up_block1(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=True
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=True
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.block_1=arcade.SpriteList()
 
@@ -208,21 +209,21 @@ class Labyrinth(arcade.Window):
 
    
    
-    def set_up4(self):
+    def set_up_block2(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=True
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=True
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.block_2=arcade.SpriteList()
 
@@ -233,21 +234,21 @@ class Labyrinth(arcade.Window):
 
    
    
-    def set_up5(self):
+    def set_up_block3(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=True
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=True
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
         self.block_3=arcade.SpriteList()
 
         block3=arcade.Sprite("Blöcke/Block3.png",10)
@@ -257,21 +258,21 @@ class Labyrinth(arcade.Window):
 
     
     
-    def set_up6(self):
+    def set_up_block4(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=True
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=True
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.block_4=arcade.SpriteList()
 
@@ -282,21 +283,21 @@ class Labyrinth(arcade.Window):
 
    
    
-    def set_up7(self):
+    def set_up_block5(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=True
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=True
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.block_5=arcade.SpriteList()
 
@@ -307,21 +308,21 @@ class Labyrinth(arcade.Window):
 
     
     
-    def set_up8(self):
+    def set_up_figur1(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=True
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=True
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.figur_1=arcade.SpriteList()
 
@@ -333,21 +334,21 @@ class Labyrinth(arcade.Window):
 
    
    
-    def set_up9(self):
+    def set_up_figur2(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=True
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=True
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.figur_2=arcade.SpriteList() 
 
@@ -358,21 +359,21 @@ class Labyrinth(arcade.Window):
         self.figur = 2
    
    
-    def set_up10(self):
+    def set_up_Figur3(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=True
-        self.set_up11_active=False
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=True
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=False
 
         self.figur_3=arcade.SpriteList() 
 
@@ -384,21 +385,21 @@ class Labyrinth(arcade.Window):
 
   
   
-    def set_up11(self):
+    def set_up_figur4(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=True
-        self.set_up12_active=False
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=True
+        self.set_up_figur5_active=False
 
         self.figur_4=arcade.SpriteList() 
 
@@ -410,21 +411,21 @@ class Labyrinth(arcade.Window):
  
    
    
-    def set_up12(self):
+    def set_up_figur5(self):
 
-        self.set_up0_active=False
-        self.set_up1_active=False
-        self.set_up2_active=False
-        self.set_up3_active=False
-        self.set_up4_active=False
-        self.set_up5_active=False
-        self.set_up6_active=False
-        self.set_up7_active=False
-        self.set_up8_active=False
-        self.set_up9_active=False
-        self.set_up10_active=False
-        self.set_up11_active=False
-        self.set_up12_active=True
+        self.set_up_Startseite_active=False
+        self.set_up_Spiel_active=False
+        self.set_up_Anleitung_active=False
+        self.set_up_block1_active=False
+        self.set_up_block2_active=False
+        self.set_up_block3_active=False
+        self.set_up_block4_active=False
+        self.set_up_block5_active=False
+        self.set_up_figur1_active=False
+        self.set_up_figur2_active=False
+        self.set_up_Figur3_active=False
+        self.set_up_figur4_active=False
+        self.set_up_figur5_active=True
         self.figur_5=arcade.SpriteList() 
 
         figur5=arcade.Sprite("Figuren/Cloud.png",0.7)
@@ -523,11 +524,11 @@ class Labyrinth(arcade.Window):
             arcade.close_window()
 
         if symbol == arcade.key.H:
-            self.set_up0()
+            self.set_up_Startseite()
             self.phase = 0
 
         if symbol == arcade.key.R:
-            self.set_up1()
+            self.set_up_Spiel()
 
 
         
@@ -555,434 +556,412 @@ class Labyrinth(arcade.Window):
 
             if symbol == arcade.key.A:
                 self.Figur.change_x = 0
-    def on_update(self, delta_time):
-        if self.phase==1:
-            if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
-                self.Figur_liste.update()
-                self.physiks_engine.update()
-                self.ausgang_liste.update()
-                self.trank_liste.update()
-                diamant_liste=arcade.check_for_collision_with_list(self.Figur,self.diamant_liste)
-                trank_hitliste=arcade.check_for_collision_with_list(self.Figur,self.trank_liste)
-                self.time += delta_time
-
-                for self.diamant in diamant_liste:
-                    self.diamant.kill()
-                    self.punkte+=1
-
-                    if self.punkte==9:
-                       self.ausgang.kill()
-
-                for trank in trank_hitliste:
-                    trank.kill()
-                    self.geschwindigkeitp= self.geschwindigkeitp*2
-                    self.geschwindigkeitm= self.geschwindigkeitm*2
 
 
     def on_mouse_press(self, x, y, button, modifiers):
-        if self.phase == 0 and self.set_up0_active:
+        if self.phase == 0 and self.set_up_Startseite_active:
             if x in range(325,660) and y in range(755,820):
-                self.set_up1()
+                self.set_up_Spiel()
                 self.phase=1
 
             if x in range(220,775) and y in range(560,620):
-                self.set_up2()
+                self.set_up_Anleitung()
                 self.phase=2
 
             if x in range(300,690) and y in range(360,440):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
 
             if x in range(285,705) and y in range(160,225):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 
         
-        if self.phase ==2 and self.set_up2_active:
+        if self.phase ==2 and self.set_up_Anleitung_active:
             if x in range(865,910) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
 
-        if self.phase ==3 and self.set_up3_active:
+        if self.phase ==3 and self.set_up_block1_active:
             if x in range (140,160) and y in range(20,45):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
                 self.block=1
 
             if x in range (190,210) and y in range(20,45):
-                self.set_up4()
+                self.set_up_block2()
                 self.phase=4
                 self.block=2
 
             if x in range (240,260) and y in range(20,45):
-                self.set_up5()
+                self.set_up_block3()
                 self.phase=5
                 self.block=3
 
             if x in range (290,310) and y in range(20,45):
-                self.set_up6()
+                self.set_up_block4()
                 self.phase=6
                 self.block=4
             
             if x in range (340,360) and y in range(20,45):
-                self.set_up7()
+                self.set_up_block5()
                 self.phase=7
                 self.block=5
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range(300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
 
-        if self.phase ==4 and self.set_up4_active:
+        if self.phase ==4 and self.set_up_block2_active:
             if x in range (140,160) and y in range(20,45):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
                 self.block=1
                 self.update_current_preview_texture()
 
             if x in range (190,210) and y in range(20,45):
-                self.set_up4()
+                self.set_up_block2()
                 self.phase=4
                 self.block=2
                 self.update_current_preview_texture()
 
             if x in range (240,260) and y in range(20,45):
-                self.set_up5()
+                self.set_up_block3()
                 self.phase=5
                 self.block=3
                 self.update_current_preview_texture()
 
             if x in range (290,310) and y in range(20,45):
-                self.set_up6()
+                self.set_up_block4()
                 self.phase=6
                 self.block=4
                 self.update_current_preview_texture()
 
             if x in range (340,360) and y in range(20,45):
-                self.set_up7()
+                self.set_up_block5()
                 self.phase=7
                 self.block=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range(300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
 
-        if self.phase == 5 and self.set_up5_active:
+        if self.phase == 5 and self.set_up_block3_active:
             if x in range (140,160) and y in range(20,45):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
                 self.block=1
                 self.update_current_preview_texture()
 
             if x in range (190,210) and y in range(20,45):
-                self.set_up4()
+                self.set_up_block2()
                 self.phase=4
                 self.block=2
                 self.update_current_preview_texture()
 
             if x in range (240,260) and y in range(20,45):
-                self.set_up5()
+                self.set_up_block3()
                 self.phase=5
                 self.block=3
                 self.update_current_preview_texture()
 
             if x in range (290,310) and y in range(20,45):
-                self.set_up6()
+                self.set_up_block4()
                 self.phase=6
                 self.block=4
                 self.update_current_preview_texture()
 
             if x in range (340,360) and y in range(20,45):
-                self.set_up7()
+                self.set_up_block5()
                 self.phase=7
                 self.block=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range(300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
         
-        if self.phase == 6 and self.set_up6_active:
+        if self.phase == 6 and self.set_up_block4_active:
             if x in range (140,160) and y in range(20,45):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
                 self.block=1
                 self.update_current_preview_texture()
 
             if x in range (190,210) and y in range(20,45):
-                self.set_up4()
+                self.set_up_block2()
                 self.phase=4
                 self.block=2
                 self.update_current_preview_texture()
 
             if x in range (240,260) and y in range(20,45):
-                self.set_up5()
+                self.set_up_block3()
                 self.phase=5
                 self.block=3
                 self.update_current_preview_texture()
 
             if x in range (290,310) and y in range(20,45):
-                self.set_up6()
+                self.set_up_block4()
                 self.phase=6
                 self.block=4
                 self.update_current_preview_texture()
 
             if x in range (340,360) and y in range(20,45):
-                self.set_up7()
+                self.set_up_block5()
                 self.phase=7
                 self.block=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range(300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
 
-        if self.phase == 7 and self.set_up7_active:
+        if self.phase == 7 and self.set_up_block5_active:
             if x in range (140,160) and y in range(20,45):
-                self.set_up3()
+                self.set_up_block1()
                 self.phase=3
                 self.block=1
                 self.update_current_preview_texture()
 
             if x in range (190,210) and y in range(20,45):
-                self.set_up4()
+                self.set_up_block2()
                 self.phase=4
                 self.block=2
                 self.update_current_preview_texture()
 
             if x in range (240,260) and y in range(20,45):
-                self.set_up5()
+                self.set_up_block3()
                 self.phase=5
                 self.block=3
                 self.update_current_preview_texture()
 
             if x in range (290,310) and y in range(20,45):
-                self.set_up6()
+                self.set_up_block4()
                 self.phase=6
                 self.block=4
                 self.update_current_preview_texture()
 
             if x in range (340,360) and y in range(20,45):
-                self.set_up7()
+                self.set_up_block5()
                 self.phase=7
                 self.block=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range(300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
        
-        if self.phase == 8 and self.set_up8_active:
+        if self.phase == 8 and self.set_up_figur1_active:
             if x in range (165,185) and y in range(20,45):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 self.figur=1
                 self.update_current_preview_texture()
 
             if x in range (215,235) and y in range(20,45):
-                self.set_up9()
+                self.set_up_figur2()
                 self.phase=9
                 self.figur=2
                 self.update_current_preview_texture()
 
             if x in range (265,285) and y in range(20,45):
-                self.set_up10()
+                self.set_up_Figur3()
                 self.phase=10
                 self.figur=3
                 self.update_current_preview_texture()
 
             if x in range (315,335) and y in range(20,45):
-                self.set_up11()
+                self.set_up_figur4()
                 self.phase=11
                 self.figur=4
                 self.update_current_preview_texture()
 
             if x in range (365,385) and y in range(20,45):
-                self.set_up12()
+                self.set_up_figur5()
                 self.phase=12
                 self.figur=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range (300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
         
-        if self.phase == 9 and self.set_up9_active:
+        if self.phase == 9 and self.set_up_figur2_active:
             if x in range (165,185) and y in range(20,45):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 self.figur=1
                 self.update_current_preview_texture()
 
             if x in range (215,235) and y in range(20,45):
-                self.set_up9()
+                self.set_up_figur2()
                 self.phase=9
                 self.figur=2
                 self.update_current_preview_texture()
 
             if x in range (265,285) and y in range(20,45):
-                self.set_up10()
+                self.set_up_Figur3()
                 self.phase=10
                 self.figur=3
                 self.update_current_preview_texture()
 
             if x in range (315,335) and y in range(20,45):
-                self.set_up11()
+                self.set_up_figur4()
                 self.phase=11
                 self.figur=4
                 self.update_current_preview_texture()
 
             if x in range (365,385) and y in range(20,45):
-                self.set_up12()
+                self.set_up_figur5()
                 self.phase=12
                 self.figur=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range (300,700) and y in range(100,250):
                 self.update_current_preview_texture()
         
         
-        if self.phase == 10 and self.set_up10_active:
+        if self.phase == 10 and self.set_up_Figur3_active:
             if x in range (165,185) and y in range(20,45):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 self.figur=1
                 self.update_current_preview_texture()
 
             if x in range (215,235) and y in range(20,45):
-                self.set_up9()
+                self.set_up_figur2()
                 self.phase=9
                 self.figur=2
                 self.update_current_preview_texture()
 
             if x in range (265,285) and y in range(20,45):
-                self.set_up10()
+                self.set_up_Figur3()
                 self.phase=10
                 self.figur=3
                 self.update_current_preview_texture()
 
             if x in range (315,335) and y in range(20,45):
-                self.set_up11()
+                self.set_up_figur4()
                 self.phase=11
                 self.figur=4
                 self.update_current_preview_texture()
 
             if x in range (365,385) and y in range(20,45):
-                self.set_up12()
+                self.set_up_figur5()
                 self.phase=12
                 self.figur=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range (300,700) and y in range(100,250):
                 self.update_current_preview_texture()
 
        
-        if self.phase == 11 and self.set_up11_active:
+        if self.phase == 11 and self.set_up_figur4_active:
             if x in range (165,185) and y in range(20,45):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 self.figur=1
                 self.update_current_preview_texture()
 
             if x in range (215,235) and y in range(20,45):
-                self.set_up9()
+                self.set_up_figur2()
                 self.phase=9
                 self.figur=2
                 self.update_current_preview_texture()
 
             if x in range (265,285) and y in range(20,45):
-                self.set_up10()
+                self.set_up_Figur3()
                 self.phase=10
                 self.figur=3
                 self.update_current_preview_texture()
 
             if x in range (315,335) and y in range(20,45):
-                self.set_up11()
+                self.set_up_figur4()
                 self.phase=11
                 self.figur=4
                 self.update_current_preview_texture()
 
             if x in range (365,385) and y in range(20,45):
-                self.set_up12()
+                self.set_up_figur5()
                 self.phase=12
                 self.figur=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range (300,700) and y in range(100,250):
                 self.update_current_preview_texture()
         
         
-        if self.phase == 12 and self.set_up12_active:
+        if self.phase == 12 and self.set_up_figur5_active:
             if x in range (165,185) and y in range(20,45):
-                self.set_up8()
+                self.set_up_figur1()
                 self.phase=8
                 self.figur=1
                 self.update_current_preview_texture()
 
             if x in range (215,235) and y in range(20,45):
-                self.set_up9()
+                self.set_up_figur2()
                 self.phase=9
                 self.figur=2
                 self.update_current_preview_texture()
 
             if x in range (265,285) and y in range(20,45):
-                self.set_up10()
+                self.set_up_Figur3()
                 self.phase=10
                 self.figur=3
                 self.update_current_preview_texture()
 
             if x in range (315,335) and y in range(20,45):
-                self.set_up11()
+                self.set_up_figur4()
                 self.phase=11
                 self.figur=4
                 self.update_current_preview_texture()
 
             if x in range (365,385) and y in range(20,45):
-                self.set_up12()
+                self.set_up_figur5()
                 self.phase=12
                 self.figur=5
                 self.update_current_preview_texture()
 
             if x in range(800,940) and y in range(0,100):
-                self.set_up0()
+                self.set_up_Startseite()
                 self.phase=0
 
             if x in range (300,700) and y in range(100,250):
