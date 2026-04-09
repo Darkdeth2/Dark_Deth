@@ -72,7 +72,8 @@ class Labyrinth(arcade.Window):
                        [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1],
                        [1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 2, 4],
                        [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
-                       [4, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4],
+                       [1, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1],
+                       [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
                        [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
                        [4, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 4],
                        [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 1],
@@ -90,15 +91,15 @@ class Labyrinth(arcade.Window):
                     candidate_positions.append((i, j))
                     self.matrix[i][j] = 1
 
-        if not candidate_positions:
+        #if not candidate_positions:
             # Falls keine expliziten 4 gesetzt sind, kann standardmäßig jede Wand als Auswahl dienen.
-            candidate_positions = [
-                (i, j)
-                for i in range(len(self.matrix))
-                for j in range(len(self.matrix[i]))
-                if self.matrix[i][j] == 1
-            ]
-
+            #candidate_positions = [
+                #(i, j)
+               # for i in range(len(self.matrix))
+               # for j in range(len(self.matrix[i]))
+              #  if self.matrix[i][j] == 1
+         #   ]
+#
         if candidate_positions:
             ausgang_i, ausgang_j = random.choice(candidate_positions)
             self.matrix[ausgang_i][ausgang_j] = 4
@@ -568,6 +569,28 @@ class Labyrinth(arcade.Window):
             if symbol == arcade.key.A:
                 self.Figur.change_x = 0
 
+    def on_update(self, delta_time):
+        if self.phase==1:
+            if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
+                self.Figur_liste.update()
+                self.physiks_engine.update()
+                self.ausgang_liste.update()
+                self.trank_liste.update()
+                diamant_liste=arcade.check_for_collision_with_list(self.Figur,self.diamant_liste)
+                trank_hitliste=arcade.check_for_collision_with_list(self.Figur,self.trank_liste)
+                self.time += delta_time
+
+                for self.diamant in diamant_liste:
+                    self.diamant.kill()
+                    self.punkte+=1
+
+                    if self.punkte==9:
+                       self.block_liste.remove(self.ausgang)
+
+                for trank in trank_hitliste:
+                    trank.kill()
+                    self.geschwindigkeitp= self.geschwindigkeitp*2
+                    self.geschwindigkeitm= self.geschwindigkeitm*2
 
 
     def on_mouse_press(self, x, y, button, modifiers):
@@ -980,7 +1003,6 @@ class Labyrinth(arcade.Window):
                 self.update_current_preview_texture()
 
 
-
     def on_update(self, delta_time):
         if self.phase==1:
             if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
@@ -996,8 +1018,9 @@ class Labyrinth(arcade.Window):
                     self.diamant.kill()
                     self.punkte+=1
 
-                    if self.punkte==0:
-                       self.ausgang.kill()
+                    if self.punkte==9:
+                       self.block_liste.remove(self.ausgang)
+                       #self.ausgang.kill()
 
                 for trank in trank_hitliste:
                     trank.kill()
