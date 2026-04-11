@@ -2,6 +2,7 @@ import random
 import arcade
 
 
+
 class Labyrinth(arcade.Window):
 
     def __init__(self):
@@ -16,21 +17,8 @@ class Labyrinth(arcade.Window):
     def set_up_Startseite(self):
         self.phase = 0
 
-    def click_in_rect(self, x, y, left, right, bottom, top):
-        return left <= x < right and bottom <= y < top
 
-    def _draw_block_buttons(self, x_positions):
-        """Zeichne Blockauswahl-Buttons an den gegebenen x-Positionen."""
-        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
-        for i, x in enumerate(x_positions, 1):
-            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
-
-    def _draw_figure_buttons(self, x_positions):
-        """Zeichne Figurauswahl-Buttons an den gegebenen x-Positionen."""
-        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
-        for i, x in enumerate(x_positions, 1):
-            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
-
+    
     def set_up_Spiel(self):
         self.phase = 1
         self.block_liste=arcade.SpriteList()
@@ -69,7 +57,6 @@ class Labyrinth(arcade.Window):
                 if self.matrix[i][j] == 4:
                     candidate_positions.append((i, j))
                     self.matrix[i][j] = 1
-
         if candidate_positions:
             ausgang_i, ausgang_j = random.choice(candidate_positions)
             self.matrix[ausgang_i][ausgang_j] = 4
@@ -79,25 +66,20 @@ class Labyrinth(arcade.Window):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 1:
                         block=arcade.Sprite("Blöcke/Block1.png")
-                       
                         if self.block == 1:
                             block.texture = arcade.load_texture("Blöcke/Block1.png")
-                    
                         elif self.block == 2:
                             block.texture = arcade.load_texture("Blöcke/Block2.png")
-                      
                         elif self.block == 3:
                             block.texture = arcade.load_texture("Blöcke/Block3.png")
-                       
                         elif self.block == 4:
                             block.texture = arcade.load_texture("Blöcke/Block4.png")
-                        
                         elif self.block == 5:
                             block.texture = arcade.load_texture("Blöcke/Block5.png")
-
                         block.center_x = j*50+25
                         block.center_y = (19-i)*50+25
                         self.block_liste.append(block)
+
 
                 if self.matrix[i][j] == 2:
                         self.diamant=arcade.Sprite("diamant.png",0.09)
@@ -152,6 +134,8 @@ class Labyrinth(arcade.Window):
     def set_up_Anleitung(self):
         self.phase = 2
 
+
+
     BLOCK_CONFIG = {
         1: ("Blöcke/Block1.png", 10),
         2: ("Blöcke/Block2.png", 10),
@@ -160,6 +144,8 @@ class Labyrinth(arcade.Window):
         5: ("Blöcke/Block5.png", 10),
     }
 
+
+
     FIGURE_CONFIG = {
         1: ("Figuren/Killua.png", 0.6),
         2: ("Figuren/link.png", 0.35),
@@ -167,6 +153,8 @@ class Labyrinth(arcade.Window):
         4: ("Figuren/Fizzaroli.png", 1.4),
         5: ("Figuren/Cloud.png", 0.7),
     }
+
+
 
     def set_up_block(self, block_id):
         self.phase = 2 + block_id
@@ -179,6 +167,8 @@ class Labyrinth(arcade.Window):
         getattr(self, block_attr).append(block)
         self.block = block_id
 
+
+
     def set_up_figur(self, figur_id):
         self.phase = 7 + figur_id
         figur_attr = f"figur_{figur_id}"
@@ -190,11 +180,15 @@ class Labyrinth(arcade.Window):
         getattr(self, figur_attr).append(figur)
         self.figur = figur_id
 
+
+
     def set_up_block1(self): self.set_up_block(1)
     def set_up_block2(self): self.set_up_block(2)
     def set_up_block3(self): self.set_up_block(3)
     def set_up_block4(self): self.set_up_block(4)
     def set_up_block5(self): self.set_up_block(5)
+
+
 
     def set_up_figur1(self): self.set_up_figur(1)
     def set_up_figur2(self): self.set_up_figur(2)
@@ -262,18 +256,6 @@ class Labyrinth(arcade.Window):
 
 
 
-    def _movement_key(self, symbol):
-        return {
-            arcade.key.UP: (0, self.geschwindigkeitp),
-            arcade.key.W: (0, self.geschwindigkeitp),
-            arcade.key.DOWN: (0, self.geschwindigkeitm),
-            arcade.key.S: (0, self.geschwindigkeitm),
-            arcade.key.RIGHT: (self.geschwindigkeitp, 0),
-            arcade.key.D: (self.geschwindigkeitp, 0),
-            arcade.key.LEFT: (self.geschwindigkeitm, 0),
-            arcade.key.A: (self.geschwindigkeitm, 0),
-        }.get(symbol, None)
-
     def on_key_press(self, symbol, modifiers):
         if self.phase == 1:
             direction = self._movement_key(symbol)
@@ -287,8 +269,25 @@ class Labyrinth(arcade.Window):
             self.set_up_Startseite()
             self.phase = 0
 
+
+
+    def _movement_key(self, symbol):
+        return {
+            arcade.key.UP: (0, self.geschwindigkeitp),
+            arcade.key.W: (0, self.geschwindigkeitp),
+            arcade.key.DOWN: (0, self.geschwindigkeitm),
+            arcade.key.S: (0, self.geschwindigkeitm),
+            arcade.key.RIGHT: (self.geschwindigkeitp, 0),
+            arcade.key.D: (self.geschwindigkeitp, 0),
+            arcade.key.LEFT: (self.geschwindigkeitm, 0),
+            arcade.key.A: (self.geschwindigkeitm, 0),
+        }.get(symbol, None)
+
+
         if symbol == arcade.key.R:
             self.set_up_Spiel()
+
+
 
     def on_key_release(self, symbol, modifiers):
         direction = self._movement_key(symbol)
@@ -297,6 +296,8 @@ class Labyrinth(arcade.Window):
                 self.Figur.change_x = 0
             if direction[1] != 0:
                 self.Figur.change_y = 0
+
+
 
     def on_mouse_press(self, x, y, button, modifiers):
         if self.phase == 0:
@@ -315,13 +316,11 @@ class Labyrinth(arcade.Window):
             if x in range(285,705) and y in range(160,225):
                 self.set_up_figur1()
                 self.phase=8
-                
-        
+                        
         if self.phase ==2:
             if x in range(865,910) and y in range(0,100):
                 self.set_up_Startseite()
                 self.phase=0
-
 
         if self.phase in range(3, 8):
             block_buttons = [
@@ -370,6 +369,7 @@ class Labyrinth(arcade.Window):
                 self.update_current_preview_texture()
 
 
+
     def on_update(self, delta_time):
         if self.phase==1:
             if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
@@ -384,17 +384,36 @@ class Labyrinth(arcade.Window):
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
                     self.punkte+=1
-
                     if self.punkte==9:
                        self.block_liste.remove(self.ausgang)
-                       #self.ausgang.kill()
 
                 for trank in trank_hitliste:
                     trank.kill()
                     self.geschwindigkeitp= self.geschwindigkeitp*2
                     self.geschwindigkeitm= self.geschwindigkeitm*2
-         
+
+
+
+    def click_in_rect(self, x, y, left, right, bottom, top):
+        return left <= x < right and bottom <= y < top
     
+
+
+    def _draw_block_buttons(self, x_positions):
+        """Zeichne Blockauswahl-Buttons an den gegebenen x-Positionen."""
+        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+        for i, x in enumerate(x_positions, 1):
+            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+         
+
+
+    def _draw_figure_buttons(self, x_positions):
+        """Zeichne Figurauswahl-Buttons an den gegebenen x-Positionen."""
+        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+        for i, x in enumerate(x_positions, 1):
+            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+
+
 
     def on_draw(self):
         self.clear()
