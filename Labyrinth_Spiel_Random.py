@@ -169,6 +169,14 @@ class Labyrinth(arcade.Window):
 
 
 
+    def set_up_block1(self): self.set_up_block(1)
+    def set_up_block2(self): self.set_up_block(2)
+    def set_up_block3(self): self.set_up_block(3)
+    def set_up_block4(self): self.set_up_block(4)
+    def set_up_block5(self): self.set_up_block(5)
+
+
+
     def set_up_figur(self, figur_id):
         self.phase = 7 + figur_id
         figur_attr = f"figur_{figur_id}"
@@ -179,14 +187,6 @@ class Labyrinth(arcade.Window):
         figur.center_y = 600
         getattr(self, figur_attr).append(figur)
         self.figur = figur_id
-
-
-
-    def set_up_block1(self): self.set_up_block(1)
-    def set_up_block2(self): self.set_up_block(2)
-    def set_up_block3(self): self.set_up_block(3)
-    def set_up_block4(self): self.set_up_block(4)
-    def set_up_block5(self): self.set_up_block(5)
 
 
 
@@ -269,6 +269,9 @@ class Labyrinth(arcade.Window):
             self.set_up_Startseite()
             self.phase = 0
 
+        if symbol == arcade.key.R:
+            self.set_up_Spiel()
+
 
 
     def _movement_key(self, symbol):
@@ -284,8 +287,6 @@ class Labyrinth(arcade.Window):
         }.get(symbol, None)
 
 
-        if symbol == arcade.key.R:
-            self.set_up_Spiel()
 
 
 
