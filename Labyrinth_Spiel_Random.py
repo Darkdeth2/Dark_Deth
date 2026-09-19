@@ -1,5 +1,16 @@
 import random
+from pathlib import Path
+
 import arcade
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def asset_path(relative_path):
+    path = BASE_DIR / relative_path
+    if not path.is_file():
+        raise FileNotFoundError(f"Asset nicht gefunden: {path}")
+    return str(path)
 
 
 
@@ -25,7 +36,6 @@ class Labyrinth(arcade.Window):
         self.diamant_liste=arcade.SpriteList()
         self.Figur_liste=arcade.SpriteList()
         self.eingang_liste=arcade.SpriteList()
-        self.ausgang_liste=arcade.SpriteList()
         self.trank_liste=arcade.SpriteList()
         self.sieg_liste=arcade.SpriteList()
 
@@ -65,38 +75,38 @@ class Labyrinth(arcade.Window):
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 1:
-                        block=arcade.Sprite("Blöcke/Block1.png")
+                        block=arcade.Sprite(asset_path("Blöcke/Block1.png"))
                         if self.block == 1:
-                            block.texture = arcade.load_texture("Blöcke/Block1.png")
+                            block.texture = arcade.load_texture(asset_path("Blöcke/Block1.png"))
                         elif self.block == 2:
-                            block.texture = arcade.load_texture("Blöcke/Block2.png")
+                            block.texture = arcade.load_texture(asset_path("Blöcke/Block2.png"))
                         elif self.block == 3:
-                            block.texture = arcade.load_texture("Blöcke/Block3.png")
+                            block.texture = arcade.load_texture(asset_path("Blöcke/Block3.png"))
                         elif self.block == 4:
-                            block.texture = arcade.load_texture("Blöcke/Block4.png")
+                            block.texture = arcade.load_texture(asset_path("Blöcke/Block4.png"))
                         elif self.block == 5:
-                            block.texture = arcade.load_texture("Blöcke/Block5.png")
+                            block.texture = arcade.load_texture(asset_path("Blöcke/Block5.png"))
                         block.center_x = j*50+25
                         block.center_y = (19-i)*50+25
                         self.block_liste.append(block)
 
 
                 if self.matrix[i][j] == 2:
-                        self.diamant=arcade.Sprite("diamant.png",0.09)
+                        self.diamant=arcade.Sprite(asset_path("diamant.png"),0.09)
                         self.diamant.center_x=j*50+25
                         self.diamant.center_y=(19-i)*50+25
                         self.diamant_liste.append(self.diamant)
 
 
                 if self.matrix[i][j] == 3:
-                        trank=arcade.Sprite("Trank.png",0.08)
+                        trank=arcade.Sprite(asset_path("Trank.png"),0.08)
                         trank.center_x=j*50+25
                         trank.center_y=(19-i)*50+25
                         self.trank_liste.append(trank)
 
 
                 if self.matrix[i][j] == 4:
-                        self.ausgang=arcade.Sprite("Blöcke/Block1.png")
+                        self.ausgang=arcade.Sprite(asset_path("Blöcke/Block1.png"))
                         self.ausgang.center_x=j*50+25
                         self.ausgang.center_y=(19-i)*50+25
                         self.block_liste.append(self.ausgang)
@@ -104,30 +114,33 @@ class Labyrinth(arcade.Window):
 
                 if self.matrix[i][j] ==5:
                         fig_map_game = {
-                            1: "Figuren/Killua.png",
-                            2: "Figuren/link.png",
-                            3: "Figuren/Gelb.png",
-                            4: "Figuren/Fizzaroli.png",
-                            5: "Figuren/Cloud.png",
+                            1: asset_path("Figuren/Killua.png"),
+                            2: asset_path("Figuren/link.png"),
+                            3: asset_path("Figuren/Gelb.png"),
+                            4: asset_path("Figuren/Fizzaroli.png"),
+                            5: asset_path("Figuren/Cloud.png"),
                         }
-                        path = fig_map_game.get(getattr(self, "figur", 1), "Figuren/Killua.png")
+                        path = fig_map_game.get(getattr(self, "figur", 1), asset_path("Figuren/Killua.png"))
                         self.Figur = arcade.Sprite(path)
-                        self.Figur.texture.use_bilinear_filter = True
                         self.Figur.scale = 40 / self.Figur.texture.height
                         self.Figur.center_x = j*50+25
                         self.Figur.center_y = (19-i)*50+25
                         self.Figur_liste.append(self.Figur)
 
-        self.sieg=arcade.Sprite("Sieg.png")
+        self.sieg=arcade.Sprite(asset_path("Sieg.png"))
         self.sieg.center_x=500
         self.sieg.center_y=475
         self.sieg_liste.append(self.sieg)
 
         self.physiks_engine = arcade.PhysicsEngineSimple(self.Figur, self.block_liste)
         self.punkte=0
-        self.time=0.0
-        self.geschwindigkeitp=2
-        self.geschwindigkeitm=-2
+        self.diamanten_gesamt = len(self.diamant_liste)
+        self.ausgang_frei=False
+        self.sieg_aktiv=False
+        self.game_time=0.0
+        self.geschwindigkeitp=120
+        self.geschwindigkeitm=-120
+        self.pressed_keys = set()
 
 
 
@@ -137,21 +150,21 @@ class Labyrinth(arcade.Window):
 
 
     BLOCK_CONFIG = {
-        1: ("Blöcke/Block1.png", 10),
-        2: ("Blöcke/Block2.png", 10),
-        3: ("Blöcke/Block3.png", 10),
-        4: ("Blöcke/Block4.png", 10),
-        5: ("Blöcke/Block5.png", 10),
+        1: (asset_path("Blöcke/Block1.png"), 10),
+        2: (asset_path("Blöcke/Block2.png"), 10),
+        3: (asset_path("Blöcke/Block3.png"), 10),
+        4: (asset_path("Blöcke/Block4.png"), 10),
+        5: (asset_path("Blöcke/Block5.png"), 10),
     }
 
 
 
     FIGURE_CONFIG = {
-        1: ("Figuren/Killua.png", 0.6),
-        2: ("Figuren/link.png", 0.35),
-        3: ("Figuren/Gelb.png", 1.2),
-        4: ("Figuren/Fizzaroli.png", 1.4),
-        5: ("Figuren/Cloud.png", 0.7),
+        1: (asset_path("Figuren/Killua.png"), 0.6),
+        2: (asset_path("Figuren/link.png"), 0.35),
+        3: (asset_path("Figuren/Gelb.png"), 1.2),
+        4: (asset_path("Figuren/Fizzaroli.png"), 1.4),
+        5: (asset_path("Figuren/Cloud.png"), 0.7),
     }
 
 
@@ -247,7 +260,7 @@ class Labyrinth(arcade.Window):
         if preview is None or texture_path is None:
             return
         try:
-            tex = arcade.load_texture(texture_path)
+            tex = arcade.load_texture(asset_path(texture_path))
         except Exception as e:
             print(f"could not load texture {texture_path}: {e}")
             return
@@ -258,9 +271,9 @@ class Labyrinth(arcade.Window):
 
     def on_key_press(self, symbol, modifiers):
         if self.phase == 1:
-            direction = self._movement_key(symbol)
-            if direction is not None:
-                self.Figur.change_x, self.Figur.change_y = direction
+            if self._movement_key(symbol) is not None:
+                self.pressed_keys.add(symbol)
+                self._update_movement()
 
         if symbol == arcade.key.Q:
             arcade.close_window()
@@ -290,13 +303,36 @@ class Labyrinth(arcade.Window):
 
 
 
+    def _update_movement(self, delta_time=0):
+        horizontal = 0
+        vertical = 0
+
+        if arcade.key.RIGHT in self.pressed_keys or arcade.key.D in self.pressed_keys:
+            horizontal += self.geschwindigkeitp
+        if arcade.key.LEFT in self.pressed_keys or arcade.key.A in self.pressed_keys:
+            horizontal += self.geschwindigkeitm
+        if arcade.key.UP in self.pressed_keys or arcade.key.W in self.pressed_keys:
+            vertical += self.geschwindigkeitp
+        if arcade.key.DOWN in self.pressed_keys or arcade.key.S in self.pressed_keys:
+            vertical += self.geschwindigkeitm
+
+        self.Figur.change_x = horizontal * delta_time
+        self.Figur.change_y = vertical * delta_time
+
+
     def on_key_release(self, symbol, modifiers):
-        direction = self._movement_key(symbol)
-        if direction is not None:
-            if direction[0] != 0:
-                self.Figur.change_x = 0
-            if direction[1] != 0:
-                self.Figur.change_y = 0
+        if self.phase != 1:
+            return
+        if self._movement_key(symbol) is not None:
+            self.pressed_keys.discard(symbol)
+            self._update_movement()
+
+
+    def on_deactivate(self):
+        self.pressed_keys.clear()
+        if hasattr(self, "Figur"):
+            self.Figur.change_x = 0
+            self.Figur.change_y = 0
 
 
 
@@ -375,18 +411,23 @@ class Labyrinth(arcade.Window):
         if self.phase==1:
             if self.Figur.center_x<=1001 and self.Figur.center_y<=1001 and self.Figur.center_x>=1 and self.Figur.center_y>=1:
                 self.Figur_liste.update()
+                self._update_movement(delta_time)
                 self.physiks_engine.update()
-                self.ausgang_liste.update()
                 self.trank_liste.update()
                 diamant_liste=arcade.check_for_collision_with_list(self.Figur,self.diamant_liste)
                 trank_hitliste=arcade.check_for_collision_with_list(self.Figur,self.trank_liste)
-                self.time += delta_time
+                self.game_time += delta_time
 
                 for self.diamant in diamant_liste:
                     self.diamant.kill()
                     self.punkte+=1
-                    if self.punkte==9:
-                       self.block_liste.remove(self.ausgang)
+
+                if not self.ausgang_frei and self.punkte >= self.diamanten_gesamt:
+                    self.block_liste.remove(self.ausgang)
+                    self.ausgang_frei = True
+
+                if self.ausgang_frei and arcade.check_for_collision(self.Figur, self.ausgang):
+                    self.sieg_aktiv = True
 
                 for trank in trank_hitliste:
                     trank.kill()
@@ -402,17 +443,17 @@ class Labyrinth(arcade.Window):
 
     def _draw_block_buttons(self, x_positions):
         """Zeichne Blockauswahl-Buttons an den gegebenen x-Positionen."""
-        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center")
         for i, x in enumerate(x_positions, 1):
-            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center")
          
 
 
     def _draw_figure_buttons(self, x_positions):
         """Zeichne Figurauswahl-Buttons an den gegebenen x-Positionen."""
-        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+        arcade.draw_text("raus", 900, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center")
         for i, x in enumerate(x_positions, 1):
-            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center", font_name="Kenney Blocks")
+            arcade.draw_text(str(i), x, 35, arcade.color.GRAY, 20, anchor_x="center", anchor_y="center")
 
 
 
@@ -420,40 +461,34 @@ class Labyrinth(arcade.Window):
         self.clear()
 
         if self.phase==0:
-            arcade.draw_text("Start",500,800,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Anleitung",500,600,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Blöcke",500,400,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
-            arcade.draw_text("Figuren",500,200,arcade.color.GRAY,60,anchor_x="center",anchor_y="center",font_name="Kenney Future")
+            arcade.draw_text("Start",500,800,arcade.color.GRAY,60,anchor_x="center",anchor_y="center")
+            arcade.draw_text("Anleitung",500,600,arcade.color.GRAY,60,anchor_x="center",anchor_y="center")
+            arcade.draw_text("Blöcke",500,400,arcade.color.GRAY,60,anchor_x="center",anchor_y="center")
+            arcade.draw_text("Figuren",500,200,arcade.color.GRAY,60,anchor_x="center",anchor_y="center")
 
         if self.phase==1:
             self.block_liste.draw()
             self.diamant_liste.draw()
             self.trank_liste.draw()
             self.Figur_liste.draw()
-            arcade.draw_text(9-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            arcade.draw_text(round(self.time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
-            if self.Figur.center_x>=1001:
-                self.sieg_liste.draw()
-            if self.Figur.center_y>=1001:
-                self.sieg_liste.draw()
-            if self.Figur.center_x<=0:
-                self.sieg_liste.draw()
-            if self.Figur.center_y<=0:
+            arcade.draw_text(self.diamanten_gesamt-self.punkte,975,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            arcade.draw_text(round(self.game_time,1),49,975,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
+            if self.sieg_aktiv:
                 self.sieg_liste.draw()
 
         if self.phase==2:
-            arcade.draw_text("Ziel:",150,850,arcade.color.GRAY,60,font_name="Kenney Future")
-            arcade.draw_text("Sammle alle Diamanten",200,775,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("und gehe zum Ausgang",200,725,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("Tasten:",150,625,arcade.color.GRAY,60,font_name="Kenney Future")
-            arcade.draw_text("W/UP:nach oben",200,550,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("S/DOWN:nach unten",200,500,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("D/RIGHT:nach rechts",200,450,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("A/LEFT:nach links",200,400,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("R:Neustart",200,350,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("Q:Spiel beenden",200,300,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("H:Zum Startbildschirm",200,250,arcade.color.GRAY,35,font_name="Kenney Future")
-            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center",font_name="Kenney Blocks")
+            arcade.draw_text("Ziel:",150,850,arcade.color.GRAY,60)
+            arcade.draw_text("Sammle alle Diamanten",200,775,arcade.color.GRAY,35)
+            arcade.draw_text("und gehe zum Ausgang",200,725,arcade.color.GRAY,35)
+            arcade.draw_text("Tasten:",150,625,arcade.color.GRAY,60)
+            arcade.draw_text("W/UP:nach oben",200,550,arcade.color.GRAY,35)
+            arcade.draw_text("S/DOWN:nach unten",200,500,arcade.color.GRAY,35)
+            arcade.draw_text("D/RIGHT:nach rechts",200,450,arcade.color.GRAY,35)
+            arcade.draw_text("A/LEFT:nach links",200,400,arcade.color.GRAY,35)
+            arcade.draw_text("R:Neustart",200,350,arcade.color.GRAY,35)
+            arcade.draw_text("Q:Spiel beenden",200,300,arcade.color.GRAY,35)
+            arcade.draw_text("H:Zum Startbildschirm",200,250,arcade.color.GRAY,35)
+            arcade.draw_text("raus",900,35,arcade.color.GRAY,20,anchor_x="center",anchor_y="center")
 
         if self.phase==3:
             self.block_1.draw()
@@ -497,5 +532,10 @@ class Labyrinth(arcade.Window):
 
 
 
-window = Labyrinth()
-arcade.run()
+def main():
+    Labyrinth()
+    arcade.run()
+
+
+if __name__ == "__main__":
+    main()
