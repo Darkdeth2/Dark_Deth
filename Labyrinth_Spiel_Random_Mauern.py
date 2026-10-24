@@ -15,6 +15,11 @@ def asset_path(relative_path):
 
 
 class Labyrinth(arcade.Window):
+    MAZE_SIZE = 20
+    DIAMOND_COUNT = 9
+    POTION_COUNT = 4
+    EXTRA_PASSAGE_COUNT = 12
+    COLLECTIBLE_MIN_DISTANCE = 5
 
     def __init__(self):
         super().__init__(1000,1000,"Labyrinth")
@@ -29,7 +34,167 @@ class Labyrinth(arcade.Window):
         self.phase = 0
 
 
-    
+    def _generate_maze(self):
+        matrix = [[1] * self.MAZE_SIZE for _ in range(self.MAZE_SIZE)]
+        start = (1, 1)
+        matrix[start[0]][start[1]] = 0
+        visited = {start}
+        stack = [start]
+        directions = ((0, 2), (0, -2), (2, 0), (-2, 0))
+        passage_directions = ((-1, 0), (1, 0), (0, -1), (0, 1))
+
+        while stack:
+            row, column = stack[-1]
+            neighbors = [
+                (row + row_step, column + column_step)
+                for row_step, column_step in directions
+                if (row + row_step, column + column_step) not in visited
+                and 1 <= row + row_step < self.MAZE_SIZE - 1
+                and 1 <= column + column_step < self.MAZE_SIZE - 1
+            ]
+            if not neighbors:
+                stack.pop()
+                continue
+
+            next_row, next_column = random.choice(neighbors)
+            matrix[(row + next_row) // 2][(column + next_column) // 2] = 0
+            matrix[next_row][next_column] = 0
+            visited.add((next_row, next_column))
+            stack.append((next_row, next_column))
+
+        # Add spaced connections to the inner right and bottom edges without
+        # turning either edge into one long, empty corridor.
+        for edge_positions in (
+            [
+                (self.MAZE_SIZE - 2, column, column)
+                for column in range(1, self.MAZE_SIZE - 1)
+                if matrix[self.MAZE_SIZE - 3][column] == 0
+            ],
+            [
+                (row, self.MAZE_SIZE - 2, row)
+                for row in range(1, self.MAZE_SIZE - 1)
+                if matrix[row][self.MAZE_SIZE - 3] == 0
+            ],
+        ):
+            random.shuffle(edge_positions)
+            target_count = min(len(edge_positions), max(3, len(edge_positions) // 3))
+            opened = []
+            for row, column, edge_index in edge_positions:
+                if all(
+                    abs(edge_index - previous_index) > 1
+                    for previous_index in opened
+                ):
+                    matrix[row][column] = 0
+                    opened.append(edge_index)
+                    if len(opened) == target_count:
+                        break
+
+        possible_passages = []
+        for row in range(1, self.MAZE_SIZE - 2):
+            for column in range(1, self.MAZE_SIZE - 2):
+                if matrix[row][column] != 1:
+                    continue
+                vertical_passage = (
+                    matrix[row - 1][column] == 0
+                    and matrix[row + 1][column] == 0
+                )
+                horizontal_passage = (
+                    matrix[row][column - 1] == 0
+                    and matrix[row][column + 1] == 0
+                )
+                if vertical_passage or horizontal_passage:
+                    possible_passages.append((row, column))
+
+        for row, column in random.sample(
+            possible_passages,
+            min(self.EXTRA_PASSAGE_COUNT, len(possible_passages)),
+        ):
+            matrix[row][column] = 0
+
+        floor_positions = [
+            (row, column)
+            for row in range(self.MAZE_SIZE)
+            for column in range(self.MAZE_SIZE)
+            if matrix[row][column] == 0
+        ]
+
+        branch_positions = [
+            (row, column)
+            for row, column in floor_positions
+            if sum(
+                matrix[row + row_step][column + column_step] == 0
+                for row_step, column_step in passage_directions
+            ) >= 3
+        ]
+        collectible_count = self.DIAMOND_COUNT + self.POTION_COUNT
+
+        def select_spaced_positions(positions):
+            for _ in range(100):
+                candidates = positions.copy()
+                random.shuffle(candidates)
+                selected_positions = []
+
+                while candidates and len(selected_positions) < collectible_count:
+                    position = candidates.pop()
+                    selected_positions.append(position)
+
+                    distances = {position: 0}
+                    queue = [position]
+                    for current_row, current_column in queue:
+                        distance = distances[(current_row, current_column)]
+                        if distance >= self.COLLECTIBLE_MIN_DISTANCE:
+                            continue
+                        for row_step, column_step in passage_directions:
+                            neighbor = (
+                                current_row + row_step,
+                                current_column + column_step,
+                            )
+                            if (
+                                0 <= neighbor[0] < self.MAZE_SIZE
+                                and 0 <= neighbor[1] < self.MAZE_SIZE
+                                and matrix[neighbor[0]][neighbor[1]] == 0
+                                and neighbor not in distances
+                            ):
+                                distances[neighbor] = distance + 1
+                                queue.append(neighbor)
+
+                    candidates = [
+                        candidate
+                        for candidate in candidates
+                        if distances.get(candidate, self.COLLECTIBLE_MIN_DISTANCE)
+                        >= self.COLLECTIBLE_MIN_DISTANCE
+                    ]
+
+                if len(selected_positions) == collectible_count:
+                    return selected_positions
+            return None
+
+        collectible_positions = select_spaced_positions(branch_positions)
+        if collectible_positions is None:
+            collectible_positions = select_spaced_positions(floor_positions)
+        if collectible_positions is None:
+            raise RuntimeError("Es konnten nicht genug verteilte Sammelobjekte platziert werden.")
+
+        available_positions = [
+            position
+            for position in floor_positions
+            if position not in collectible_positions
+        ]
+        start_row, start_column = random.choice(available_positions)
+        available_positions.remove((start_row, start_column))
+        exit_row, exit_column = random.choice(available_positions)
+        matrix[start_row][start_column] = 5
+        matrix[exit_row][exit_column] = 4
+
+        random.shuffle(collectible_positions)
+        for row, column in collectible_positions[:self.DIAMOND_COUNT]:
+            matrix[row][column] = 2
+        for row, column in collectible_positions[self.DIAMOND_COUNT:]:
+            matrix[row][column] = 3
+
+        return matrix
+
+
     def set_up_Spiel(self):
         self.phase = 1
         self.block_liste=arcade.SpriteList()
@@ -39,48 +204,7 @@ class Labyrinth(arcade.Window):
         self.trank_liste=arcade.SpriteList()
         self.sieg_liste=arcade.SpriteList()
 
-
-        self.matrix = [[1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 4, 1, 4, 1, 1, 4, 1, 1, 1],
-                       [1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 1, 5, 0, 0, 2, 1, 1, 1],
-                       [1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 1, 0, 1, 1, 1, 0, 1, 0, 3, 4],
-                       [1, 0, 1, 0, 1, 0, 1, 5, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1],
-                       [4, 2, 1, 5, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 5, 4],
-                       [1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 5, 0, 0, 0, 1, 1],
-                       [1, 0, 0, 0, 0, 0, 0, 1, 2, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 4],
-                       [1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 5, 1, 0, 0, 0, 0, 0, 1],
-                       [4, 0, 0, 0, 0, 1, 0, 5, 1, 5, 0, 1, 0, 1, 1, 1, 0, 1, 2, 4],
-                       [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1],
-                       [4, 2, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 4],
-                       [1, 1, 0, 1, 2, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1],
-                       [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1],
-                       [4, 5, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 3, 1, 1, 1, 1, 0, 4],
-                       [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 0, 0, 0, 0, 1],
-                       [4, 3, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1],
-                       [1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 1, 0, 0, 1],
-                       [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1],
-                       [4, 5, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 2, 4],
-                       [1, 4, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1, 1, 4, 1]]
-
-        candidate_positions = []
-        for i in range(len(self.matrix)):
-            for j in range(len(self.matrix[i])):
-                if self.matrix[i][j] == 4:
-                    candidate_positions.append((i, j))
-                    self.matrix[i][j] = 1
-        if candidate_positions:
-            ausgang_i, ausgang_j = random.choice(candidate_positions)
-            self.matrix[ausgang_i][ausgang_j] = 4
-
-        start_positions = []
-        for i in range(len(self.matrix)):
-            for j in range(len(self.matrix[i])):
-                if self.matrix[i][j] == 5:
-                    start_positions.append((i, j))
-                    self.matrix[i][j] = 0
-        start_i, start_j = random.choice(start_positions)
-        self.matrix[start_i][start_j] = 5
-
-
+        self.matrix = self._generate_maze()
         for i in range(len(self.matrix)):
             for j in range(len(self.matrix[i])):
                 if self.matrix[i][j] == 1:
